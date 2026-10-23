@@ -33,7 +33,7 @@ EQ = {
     11: r"t_{cyc}(r) = \min\left(2 \lambda\, t_{run}(r),\ 2\, \ell(r)\, \omega_{type(r)}\right)",
     12: r"N_{op}(r) = \left\lceil \frac{t_{cyc}(r)}{h(r)} \right\rceil, \qquad N(r) = \max\left(\lceil \sigma N_{op}(r) \rceil,\ N^{min}_{type(r)}\right)",
     13: r"N_{total} = \sum_{r \notin E} N(r) + \sum_{r \in E} \max\left(N(r),\ N^{emp}(r)\right) = 728 + 283 = 1{,}011",
-    14: r"\tilde{D}(r) = \kappa\, g\, m_{type(r)}\, s(r) \sum_{c \in A(r)} \rho_c, \qquad \kappa = 0.33",
+    14: r"\tilde{D}(r) = \kappa\, g\, m_{type(r)}\, s(r) \sum_{c \in A(r)} \rho_c, \quad s(r) = \min\left(1,\ \frac{f(r)}{c(r)}\right), \quad \kappa = 0.33",
 }
 DPI, FS = 300, 13
 sizes = {}

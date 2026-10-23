@@ -24,7 +24,7 @@ The study region Ω is the union of the ten districts. Raster cell c, centred at
 
 Place names were geocoded with Nominatim within the district named in each record; the rest came from a gazetteer of 103 entries, in which 37 villages that no source could locate sit at their district's centre, so routes ending there have approximate distances and catchments.
 
-A permit licenses a vehicle, so several rows often describe one route. Rows whose end points match within 11 m, in either direction, form one corridor; the 614 rows describe 157 corridors. The busiest, Hazratbal to Lal Ded, has 42 rows, so any reduction in route numbers depends on the unit counted, which Section 5 states each time.
+A permit licenses a vehicle, so several rows often describe one route. Rows whose end points match within 11 m, in either direction, form one corridor; the 614 rows describe 157 corridors. The busiest, Hazratbal to Lal Ded, has 42 rows, so any reduction in route numbers depends on the unit counted, which Section 5 states each time. Because the 37 district-centre villages share nine points, rows to different villages there can fall into one corridor, so 157 is a lower bound until corridors are keyed by place name as well.
 
 4.4 Walking catchments
 
@@ -32,15 +32,15 @@ Straight-line buffers (Murray, 2001) count people across rivers, lakes and walls
 
 Notional stops were placed every 250 m along each route and attached to the nearest node (median offset 11 m). A shortest-path search from all stops gives each node v its walking distance d(v). With budget W = 400 m and an off-network allowance τ = 100 m, one raster cell, the catchment is
 
-A_net(r) = ⋃_{v ∈ V : d(v) ≤ W} B(x_v, min(W − d(v), τ))    (1)
+A_{net}(r) = \bigcup_{v \in V :\, d(v) \leq W} B\left(x_v,\ \min(W - d(v),\ \tau)\right)    (1)
 
 where B(x, δ) is the disc of radius δ centred on x. Its residents are
 
-Π(r) = Σ_{c : x_c ∈ A_net(r)} ρ_c    (2)
+\Pi(r) = \sum_{c :\, x_c \in A_{net}(r)} \rho_c    (2)
 
 Neighbouring routes share residents, so for network totals each cell is split equally among the n_c routes reaching it:
 
-π_c(r) = (ρ_c / n_c) · 1[x_c ∈ A_net(r)],    Σ_r π_c(r) = ρ_c    (3)
+\pi_c(r) = \frac{\rho_c}{n_c}\,\mathbf{1}[x_c \in A_{net}(r)], \qquad \sum_r \pi_c(r) = \rho_c    (3)
 
 W is varied from 300 to 800 m (Section 4.11). The quality of the walking environment, which also affects willingness to walk (Bivina et al., 2019), is not modelled.
 
@@ -48,29 +48,29 @@ W is varied from 300 to 800 m (Section 4.11). The quality of the walking environ
 
 Destinations were counted as cumulative opportunities (Geurs and van Wee, 2004): point q counts towards route r when its walking distance to the nearest stop, d_q(r), is at most 250 m, weighted by its tier t(q):
 
-O(r) = Σ_{q ∈ Q : d_q(r) ≤ 250 m} α_t(q)    (4)
+O(r) = \sum_{q \in Q :\, d_q(r) \leq 250\,\mathrm{m}} \alpha_{t(q)}    (4)
 
 Tiers come from OpenStreetMap tags and 67 name rules, with α = 1.00 for major destinations (1,030 points), 0.40 for others (1,080) and 0.60 for seasonal sites (321). They are coarse: every place of worship is in the top tier (547 points). The weights and tiers are our assumptions; the plan itself measured the 250 m in a straight line.
 
 Because a residential surface misses visitors, the plan raised the resident count of the eight tourist routes, the set T:
 
-Π*(r) = μ Π(r) if r ∈ T;  Π*(r) = Π(r) otherwise;  μ = 1.30    (5)
+\Pi^{*}(r) = \mu\, \Pi(r)\ \ \mathrm{if}\ r \in T, \qquad \Pi^{*}(r) = \Pi(r)\ \ \mathrm{otherwise}, \qquad \mu = 1.30    (5)
 
 This changes their index but not network coverage. Both measures were divided by route length, density was capped at its 95th percentile, and each was rescaled,
 
-ẑ(r) = [z(r) − min z] / [max z − min z]    (6)
+\hat{z}(r) = \frac{z(r) - \min_{r'} z(r')}{\max_{r'} z(r') - \min_{r'} z(r')}    (6)
 
 and combined with weight β on residents (OECD and European Commission, Joint Research Centre, 2008):
 
-CDI(r) = β ẑ_Π(r) + (1 − β) ẑ_O(r),    β = 0.50    (7)
+CDI(r) = \beta\, \hat{z}_{\Pi}(r) + (1 - \beta)\, \hat{z}_{O}(r), \qquad \beta = 0.50    (7)
 
-where ẑ_Π and ẑ_O rescale Π*(r)/ℓ(r) and O(r)/ℓ(r). The components correlate strongly (r = 0.89), so the index is close to a density ranking with a destination adjustment. Section 5 compares equal weights, which principal-component weights (Jolliffe, 2002) reduce to here, with entropy weights (Shannon, 1948; Zou et al., 2006) and β from 0.2 to 0.8. The index indicates where demand is likely; it does not measure it.
+where ẑ_Π and ẑ_O rescale Π^(r)/ℓ(r) and O(r)/ℓ(r). The components correlate strongly (Pearson's r = 0.89), so the index is close to a density ranking with a destination adjustment. Section 5 compares equal weights, to which principal-component weights (Jolliffe, 2002) reduce here, with entropy weights (Shannon, 1948; Zou et al., 2006) and β from 0.2 to 0.8. The index indicates where demand is likely; it does not measure it.
 
 4.6 Merging overlapping routes
 
 Overlap is measured on 80 m buffers S(r):
 
-φ(r_i, r_j) = |S(r_i) ∩ S(r_j)| / min(|S(r_i)|, |S(r_j)|)    (8)
+\phi(r_i, r_j) = \frac{|S(r_i) \cap S(r_j)|}{\min(|S(r_i)|,\ |S(r_j)|)}    (8)
 
 A trunk is the highest-ranked route of its overlap group; a member joins it only when φ ≥ θ = 0.65 and their start points lie within 2.5 km. Members never merge with each other, and e-bus routes are never absorbed (Algorithm 1). These values are our assumptions.
 
@@ -82,50 +82,50 @@ The rule is conservative: the 186 active routes keep 156 of the 157 corridors. I
 
 Routes are typed by length as urban (under 15 km), peri-urban (15 to 40 km) or regional (over 40 km), unless their permit category says otherwise. Tiers were set by Jenks natural breaks on the index (Fisher, 1958; Jenks, 1967), judged by the goodness of variance fit:
 
-GVF(k) = 1 − [Σ_j Σ_{i ∈ C_j} (y_i − ȳ_Cj)²] / [Σ_i (y_i − ȳ)²],    k = 2, …, 7    (9)
+GVF(k) = 1 - \frac{\sum_{j=1}^{k}\;\;\sum_{i \in C_j} (y_i - \bar{y}_{C_j})^2}{\sum_i (y_i - \bar{y})^2}, \qquad k = 2, \ldots, 7    (9)
 
-Three tiers give 0.90 against 0.79 for two; the 0.80 threshold separating them is our choice. Published tiers carry three overrides: e-bus routes are always top tier, routes within 250 m of 11 listed social destinations (four migrant townships and seven hospitals) rise from the lowest tier to the middle, and routes within 5% of the gap between breaks can move one tier by road role.
+Three tiers give 0.90 against 0.79 for two; the 0.80 threshold separating them is our choice. Published tiers carry three overrides: e-bus routes are always in the top tier, routes within 250 m of 11 listed social destinations (four migrant townships and seven hospitals) rise from the lowest tier to the middle, and routes within 5% of the gap between breaks can move one tier by road role.
 
-Headways are service standards, set independently of the index: 15 minutes on e-bus routes, 20 on other top-tier routes and 35 on other urban and peri-urban routes. Regional routes outside the e-bus network start at 35 minutes and, when estimated load (Section 4.9) is below 55%, are lengthened proportionally and rounded to 40, 45 or 50; in practice 62 of 67 run at 50 and 5 at 35. Such standards pursue a coverage goal (Walker, 2008). Each route has one headway all day.
+Headways are service standards, set independently of the index: 15 minutes on e-bus routes, 20 on other top-tier routes and 35 on other urban and peri-urban routes. Regional routes outside the e-bus network start at 35 minutes and, when estimated load (Section 4.9) is below 55%, are lengthened in proportion and rounded to 40, 45 or 50; in practice 62 of these 67 routes run at 50 and 5 at 35. Such standards pursue a coverage goal (Walker, 2008). Each route has one headway all day. The index therefore sets the headway only on the 25 top-tier routes outside the e-bus network, which run at 20 minutes and need 120 buses where 35 minutes would need 85.
 
 4.8 Cycle time and fleet
 
 One-way running time is congested free-flow time plus stop time (Vuchic, 2005; Ceder, 2007):
 
-t_run(r) = χ(r) (t_free(r) + J(r)) + δ ℓ(r) / Δ    (10)
+t_{run}(r) = \chi(r)\left(t_{free}(r) + J(r)\right) + \delta\, \frac{\ell(r)}{\Delta}    (10)
 
-where χ is 2.2 in the city core, a zone bounded by one line of latitude that contains 170 of 186 routes, and 1.4 elsewhere; J adds 8 minutes for a Jhelum crossing; and stops cost δ = 0.5 minutes every Δ = 500 m. These are assumptions. Cycle time is capped per kilometre:
+where χ is 2.2 in the city core, a zone bounded by one line of latitude that contains 170 of 186 routes, and 1.4 elsewhere; J adds 8 minutes for a Jhelum crossing; and stops cost δ = 0.5 minutes every Δ = 500 m. These values are assumptions. Cycle time is capped per kilometre:
 
-t_cyc(r) = min(2λ t_run(r), 2 ℓ(r) ω_type(r))    (11)
+t_{cyc}(r) = \min\left(2 \lambda\, t_{run}(r),\ 2\, \ell(r)\, \omega_{type(r)}\right)    (11)
 
-with λ = 1.10 for layover and ω = 4.0, 2.5 and 1.5 min/km for urban, peri-urban and regional routes. The cap binds on 169 of 186 routes, where Eq. (10) has no effect, and the urban cap is faster than the observed GPS median pace of 4.62 min/km; Section 4.11 therefore also sizes the fleet from observed pace. With headway h(r),
+with λ = 1.10 for layover and ω = 4.0, 2.5 and 1.5 min/km for urban, peri-urban and regional routes. The cap binds on 169 of 186 routes, where Eq. (10) has no effect, and the urban cap is faster than the median pace observed in driver GPS, 4.62 min/km; Section 4.11 therefore also sizes the fleet from observed pace. With headway h(r),
 
-N_op(r) = ⌈t_cyc(r) / h(r)⌉,    N(r) = max(⌈σ N_op(r)⌉, N^min_type(r))    (12)
+N_{op}(r) = \left\lceil \frac{t_{cyc}(r)}{h(r)} \right\rceil, \qquad N(r) = \max\left(\lceil \sigma N_{op}(r) \rceil,\ N^{min}_{type(r)}\right)    (12)
 
-where σ = 1.15 is an assumed spare allowance and N^min is two buses (one on regional routes). The operator's deployed fleet N^emp is a floor on e-bus routes E:
+where σ = 1.15 is an assumed spare allowance and N^min is two buses (one on regional routes). Because spare and minimum are applied route by route, the plan carries 1,011 buses for 794 in service, an effective spare of 27%; a spare of 15% pooled across the network would need 914. The operator's deployed fleet N^emp is a floor on the e-bus routes E:
 
-N_total = Σ_{r ∉ E} N(r) + Σ_{r ∈ E} max(N(r), N^emp(r)) = 728 + 283 = 1,011    (13)
+N_{total} = \sum_{r \notin E} N(r) + \sum_{r \in E} \max\left(N(r),\ N^{emp}(r)\right) = 728 + 283 = 1{,}011    (13)
 
-Of these, 187 are heavy (about 12 m), 754 medium (about 9 m) and 70 light: routes under 12 km get no heavy buses, which are at most half of longer routes' fleets. An independent re-implementation of Eqs. (10) to (12) reproduces the published fleet on all 186 routes.
+Of these, 187 are heavy (about 12 m), 754 medium (about 9 m) and 70 light: routes under 12 km get no heavy buses, and heavy buses are at most half the fleet of longer routes. An independent re-implementation of Eqs. (10) to (12) reproduces the published fleet on all 186 routes.
 
 4.9 Where the e-bus operator's figures enter
 
-The method needs no observed demand for the routes it plans, but uses the e-bus operator's figures at five points: the 30 e-bus routes are never absorbed; they are top tier at 15-minute headways; their fleet is at least the deployed fleet; the urban bus share and the scale of the ridership estimate come from their boardings; and that estimate can lengthen regional headways. It does not affect the route set or tiers. For route r,
+The method needs no observed demand for the routes it plans, but it uses the e-bus operator's figures at five points: the 30 e-bus routes are never absorbed; they are in the top tier at 15-minute headways; their fleet is at least the deployed fleet; the urban bus share and the scale of the ridership estimate come from their boardings; and that estimate can lengthen regional headways. It does not affect the route set or the tiers. For route r,
 
-D̃(r) = κ g m_type(r) s(r) Σ_{c ∈ A(r)} ρ_c,    κ = 0.33    (14)
+\tilde{D}(r) = \kappa\, g\, m_{type(r)}\, s(r) \sum_{c \in A(r)} \rho_c, \quad s(r) = \min\left(1,\ \frac{f(r)}{c(r)}\right), \quad \kappa = 0.33    (14)
 
-where g = 1.6 trips per person per day is assumed, m is the bus share for the route type, A(r) the catchment and s(r) the route's share of its corridor's residents. The urban share, 0.090, was backed out of e-bus boardings for an assumed served population of about 222,000; the peri-urban and regional shares are 0.8 and 0.6 of it by assumption. κ was fitted to the operator's 11.63 million boardings (May 2025 to April 2026). Only the product κgm is identified, and comparison with the operator's data (Section 6) is circular. The demand-sized fleet in Section 5 holds demand fixed, although demand responds to service (Holmgren, 2007).
+where g = 1.6 trips per person per day is assumed, m is the bus share for the route type and A(r) the catchment. The share s(r) divides a corridor's residents among overlapping routes in proportion to frequency: f(r) is the route's 1/h(r) relative to the mean over all candidate routes, and c(r) is the number of competing routes weighted by overlap. A 15-minute route is thus assigned about 3.4 times the demand of a 50-minute route with the same catchment, so the estimate depends on the plan's own headways and cannot be used to justify them. The urban share, 0.090, was backed out of e-bus boardings for an assumed served population of about 222,000; the peri-urban and regional shares are 0.8 and 0.6 of it by assumption. κ was fitted to the operator's 11.63 million boardings (May 2025 to April 2026), 64.5% of them by women; whether those trips are fare-free is being confirmed with the operator. Only the product κgm is identified, and comparison with the operator's data (Section 6) is circular. The demand-sized fleet in Section 5 holds demand fixed, although demand responds to service (Holmgren, 2007).
 
 4.10 Changes made before publication
 
-Three changes were made to the model's output before publication. First, all 186 routes were reviewed at a desk with an AI research assistant, which compared modelled road distances with distances published online and recorded the websites consulted. It passed 93, flagged 88 and failed 5. Where distances differed by more than 15% and place names were confirmed, the published midpoint replaced the modelled distance and the fleet was recomputed; 49 routes changed, needing 207 buses instead of 247. No replacement distance was measured on the ground.
+Three changes were made to the model's output before publication. First, all 186 routes were reviewed at a desk with an AI research assistant, which compared modelled road distances with distances published online and recorded the websites consulted. It passed 93, flagged 88 and failed 5. Where distances differed by more than 15% and place names were confirmed, the midpoint of the published range replaced the modelled distance and the fleet was recomputed; 49 routes changed, needing 207 buses instead of 247. No replacement distance was measured on the ground.
 
-Second, five routes matched to GPS corridors with 40 to 211 runs each were re-timed from measured moving speed, raising the fleet from 1,004 to 1,011; they are excluded from the out-of-sample test in Section 6. Third, the headway standards were revised over about fifteen plan versions during review, with fleets ranging from 855 to 1,144 buses.
+Second, five routes matched to GPS corridors with 40 to 211 runs each were re-timed from measured moving speed, raising the fleet from 1,004 to 1,011; they are excluded from the out-of-sample test in Section 6. Third, the headway standards were revised over about fifteen versions of the plan during review, with fleets ranging from 855 to 1,144 buses.
 
 4.11 Sensitivity and uncertainty
 
-A one-at-a-time sweep varies each parameter with the others fixed. A Monte Carlo analysis draws twelve inputs together 5,000 times, and Sobol' indices (Sobol', 2001; Saltelli et al., 2008, 2010) from a Saltelli design of 1,024 base samples (14,336 runs) apportion output variance. Catchment settings are evaluated on a grid of walking budgets (300 to 800 m) and stop spacings (150 to 400 m).
+A one-at-a-time sweep varies each parameter with the others fixed. A Monte Carlo analysis draws twelve inputs together 5,000 times, and Sobol' indices (Sobol', 2001; Saltelli et al., 2008, 2010) from a Saltelli design of 1,024 base samples (14,336 model runs) apportion the variance of each output. Catchment settings are evaluated on a grid of walking budgets (300 to 800 m) and stop spacings (150 to 400 m).
 
-Because the cap hides running-time parameters, the fleet is computed in two regimes: A, the plan as specified; and B, in which urban and peri-urban routes outside the e-bus network take cycle times from pace on 16 GPS corridors around Srinagar (5 routes from their own corridors, 84 from their type's median), computed from overall pace and from moving pace plus modelled stop time. E-bus and regional routes keep modelled cycles, as no usable pace was observed.
+Because the cap hides the running-time parameters, the fleet is computed in two regimes: A, the plan as specified; and B, in which urban and peri-urban routes outside the e-bus network take cycle times from the pace observed on 16 GPS corridors around Srinagar (5 routes from their own corridors, 84 from their type's median), computed from overall pace and from moving pace plus modelled stop time. E-bus and regional routes keep their modelled cycles, as no usable pace was observed for them.
 
-We report medians and 5th to 95th percentile ranges. They depend on our chosen input distributions, are not confidence intervals, and exclude route-set uncertainty. The analysis tests whether decisions survive plausible changes in parameters and speeds, not the plan against demand. Analyses run from frozen inputs in Python 3.14 (seed 20260823) with SALib 1.5.2 and jenkspy 0.4.1.
+We report medians and 5th to 95th percentile ranges. They depend on our chosen input distributions, are not confidence intervals, and exclude uncertainty in the route set. The analysis tests whether decisions survive plausible changes in parameters and speeds, not the plan against demand. Analyses run from frozen inputs in Python 3.14 (seed 20260823) with SALib 1.5.2 and jenkspy 0.4.1.

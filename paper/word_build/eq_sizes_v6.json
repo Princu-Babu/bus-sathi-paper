@@ -79,8 +79,8 @@
  },
  "14": {
   "file": "v6_eq14.png",
-  "w": 1117,
-  "h": 134,
-  "tex": "\\tilde{D}(r) = \\kappa\\, g\\, m_{type(r)}\\, s(r) \\sum_{c \\in A(r)} \\rho_c, \\qquad \\kappa = 0.33"
+  "w": 1692,
+  "h": 160,
+  "tex": "\\tilde{D}(r) = \\kappa\\, g\\, m_{type(r)}\\, s(r) \\sum_{c \\in A(r)} \\rho_c, \\quad s(r) = \\min\\left(1,\\ \\frac{f(r)}{c(r)}\\right), \\quad \\kappa = 0.33"
  }
 }

@@ -38,7 +38,7 @@ The study region Ω is the union of the ten districts. Raster cell *c*, centred 
 
 Place names were geocoded with Nominatim within the district named in each record; the rest came from a gazetteer of 103 entries, in which 37 villages that no source could locate sit at their district's centre, so routes ending there have approximate distances and catchments.
 
-A permit licenses a vehicle, so several rows often describe one route. Rows whose end points match within 11 m, in either direction, form one corridor; the 614 rows describe 157 corridors. The busiest, Hazratbal to Lal Ded, has 42 rows, so any reduction in route numbers depends on the unit counted, which Section 5 states each time.
+A permit licenses a vehicle, so several rows often describe one route. Rows whose end points match within 11 m, in either direction, form one corridor; the 614 rows describe 157 corridors. The busiest, Hazratbal to Lal Ded, has 42 rows, so any reduction in route numbers depends on the unit counted, which Section 5 states each time. Because the 37 district-centre villages share nine points, rows to different villages there can fall into one corridor, so 157 is a lower bound until corridors are keyed by place name as well.
 
 ## 4.4 Walking catchments
 
@@ -109,7 +109,7 @@ $$GVF(k) = 1 - \frac{\sum_{j=1}^{k}\;\;\sum_{i \in C_j} (y_i - \bar{y}_{C_j})^2}
 
 Three tiers give 0.90 against 0.79 for two; the 0.80 threshold separating them is our choice. Published tiers carry three overrides: e-bus routes are always in the top tier, routes within 250 m of 11 listed social destinations (four migrant townships and seven hospitals) rise from the lowest tier to the middle, and routes within 5% of the gap between breaks can move one tier by road role.
 
-Headways are service standards, set independently of the index: 15 minutes on e-bus routes, 20 on other top-tier routes and 35 on other urban and peri-urban routes. Regional routes outside the e-bus network start at 35 minutes and, when estimated load (Section 4.9) is below 55%, are lengthened in proportion and rounded to 40, 45 or 50; in practice 62 of these 67 routes run at 50 and 5 at 35. Such standards pursue a coverage goal [@walker2008purpose]. Each route has one headway all day.
+Headways are service standards, set independently of the index: 15 minutes on e-bus routes, 20 on other top-tier routes and 35 on other urban and peri-urban routes. Regional routes outside the e-bus network start at 35 minutes and, when estimated load (Section 4.9) is below 55%, are lengthened in proportion and rounded to 40, 45 or 50; in practice 62 of these 67 routes run at 50 and 5 at 35. Such standards pursue a coverage goal [@walker2008purpose]. Each route has one headway all day. The index therefore sets the headway only on the 25 top-tier routes outside the e-bus network, which run at 20 minutes and need 120 buses where 35 minutes would need 85.
 
 ## 4.8 Cycle time and fleet
 
@@ -125,7 +125,7 @@ with λ = 1.10 for layover and ω = 4.0, 2.5 and 1.5 min/km for urban, peri-urba
 
 $$N_{op}(r) = \left\lceil \frac{t_{cyc}(r)}{h(r)} \right\rceil, \qquad N(r) = \max\left(\lceil \sigma N_{op}(r) \rceil,\ N^{min}_{type(r)}\right) \tag{12}$$
 
-where σ = 1.15 is an assumed spare allowance and $N^{min}$ is two buses (one on regional routes). The operator's deployed fleet $N^{emp}$ is a floor on the e-bus routes *E*:
+where σ = 1.15 is an assumed spare allowance and $N^{min}$ is two buses (one on regional routes). Because spare and minimum are applied route by route, the plan carries 1,011 buses for 794 in service, an effective spare of 27%; a spare of 15% pooled across the network would need 914. The operator's deployed fleet $N^{emp}$ is a floor on the e-bus routes *E*:
 
 $$N_{total} = \sum_{r \notin E} N(r) + \sum_{r \in E} \max\left(N(r),\ N^{emp}(r)\right) = 728 + 283 = 1{,}011 \tag{13}$$
 
@@ -135,9 +135,9 @@ Of these, 187 are heavy (about 12 m), 754 medium (about 9 m) and 70 light: route
 
 The method needs no observed demand for the routes it plans, but it uses the e-bus operator's figures at five points: the 30 e-bus routes are never absorbed; they are in the top tier at 15-minute headways; their fleet is at least the deployed fleet; the urban bus share and the scale of the ridership estimate come from their boardings; and that estimate can lengthen regional headways. It does not affect the route set or the tiers. For route *r*,
 
-$$\tilde{D}(r) = \kappa\, g\, m_{type(r)}\, s(r) \sum_{c \in A(r)} \rho_c, \qquad \kappa = 0.33 \tag{14}$$
+$$\tilde{D}(r) = \kappa\, g\, m_{type(r)}\, s(r) \sum_{c \in A(r)} \rho_c, \quad s(r) = \min\left(1,\ \frac{f(r)}{c(r)}\right), \quad \kappa = 0.33 \tag{14}$$
 
-where *g* = 1.6 trips per person per day is assumed, *m* is the bus share for the route type, *A*(*r*) the catchment and *s*(*r*) the route's share of its corridor's residents. The urban share, 0.090, was backed out of e-bus boardings for an assumed served population of about 222,000; the peri-urban and regional shares are 0.8 and 0.6 of it by assumption. κ was fitted to the operator's 11.63 million boardings (May 2025 to April 2026). Only the product κ*gm* is identified, and comparison with the operator's data (Section 6) is circular. The demand-sized fleet in Section 5 holds demand fixed, although demand responds to service [@holmgren2007meta].
+where *g* = 1.6 trips per person per day is assumed, *m* is the bus share for the route type and *A*(*r*) the catchment. The share *s*(*r*) divides a corridor's residents among overlapping routes in proportion to frequency: *f*(*r*) is the route's 1/*h*(*r*) relative to the mean over all candidate routes, and *c*(*r*) is the number of competing routes weighted by overlap. A 15-minute route is thus assigned about 3.4 times the demand of a 50-minute route with the same catchment, so the estimate depends on the plan's own headways and cannot be used to justify them. The urban share, 0.090, was backed out of e-bus boardings for an assumed served population of about 222,000; the peri-urban and regional shares are 0.8 and 0.6 of it by assumption. κ was fitted to the operator's 11.63 million boardings (May 2025 to April 2026), 64.5% of them by women; whether those trips are fare-free is being confirmed with the operator. Only the product κ*gm* is identified, and comparison with the operator's data (Section 6) is circular. The demand-sized fleet in Section 5 holds demand fixed, although demand responds to service [@holmgren2007meta].
 
 ## 4.10 Changes made before publication
 
