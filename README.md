@@ -1,5 +1,7 @@
 # Kashmir Bus Route Rationalisation: Paper Companion Repository
 
+**17 December 2026** · [Check manuscript corrections, source locations and open questions](audit/december/README.md) before using older figures.
+
 **Latest complete rewrite for author review** · [PDF](paper/reference_draft/manuscript.pdf) · [Editable Word](paper/reference_draft/manuscript.docx) · [Evidence and section guide](paper/reference_draft/README.md)
 
 The rewrite follows the shared document’s eight sections. The earlier coauthor version remains below for comparison.

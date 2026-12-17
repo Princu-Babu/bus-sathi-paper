@@ -1,0 +1,54 @@
+3|Results synthesis|q01 D1_register_hygiene, a12 headline, a02 bias_union, a09 headline. The access range is a spatial proxy, and both simulated fleet intervals hold routes fixed.
+11-37|Argument|Hospital journey is hypothetical. See the India reviews cited at L13, the design reviews at L21, road overlap at L227 and intermediate-place analysis at L288. Questions and roadmap are author statements.
+43-45|Review records|paper/literature_review/prisma_counts.md identification and screening, 01_review_protocol.md, table1_summary.json basis. 3,584 + 1,904 = 5,488. 5,488 − 2,970 = 2,518. 57 + 3 = 60. Of 14 non-full-text entries, one also used web information. Author checking of initial screening needs confirmation.
+49-77|Literature|See literature.md by citation key. table1_summary.json n_on_both_axes, plan_yes, equity_none and crosstab. Full plan codes C02 C03 C04 C06 C15 C48. Four unclear demand_input fields. Level 4 is the reviewer's classification.
+79|Figure 1|paper/literature_review/crosstab_intensity_plan.csv and table1_summary.json. The chart describes the selected corpus, not global prevalence.
+85-87|Scope and Figure 2|q01 D4_worldpop.n_districts_total, raw district boundaries and route GeoJSON. v04 headline limits corridor evidence to Srinagar belt.
+91|Population|q01 D4_worldpop.engine_denominator, worldpop_total, census2011_total, ratio_total, ratio_district_range. 6,584,762.619 rounds to 6,584,763. Coverage uses 6,584,762. Release metadata unresolved, see v01 worldpop_variant_block.
+93|Destinations|q01 D5_opportunities.n_pois and srinagar_share. 0.653229 rounds to 65%. Mapping bias is a hypothesis.
+97-110|Inventory|data/raw/existing-routes.csv Vehicle_Category rows 1–445 MPV/LPV/HPV, 446–614 Regular/City/MPS/MTS. Operator attribution requires administrative confirmation. Three rows coded Goods Service require adjudication. v02 months, n_routes and chalo_fleet, v04 corpus, survey_intake parts.
+112|GPS|v04 headline and corpus. Distinguish 2,526 distinct runs, 2,426 matched and 43,809 route-run incidences. Approximate sampling interval needs original app configuration.
+116-122|Open records|Geocoding history from original §4 and companion engine. Confirm village pins, original permit linkage and participant permissions. No ethics determination inferred.
+128-136|Network|q01 D1_register_hygiene, analysis/q01_data_quality.py, raw/ROUTE_DEEPDIVE_LEDGER.csv and v04_retimed_routes_v345.csv. 11 m describes rounding approximately, not pairwise geodesic tolerance. Desk threshold needs route-by-route provenance.
+140-150|Equations 1–2|a02 method_notes, snap_offset_median_m, bias_per_route.basis, a11 frequent_network_coverage and a12 accessibility_gini_after. Node discs may bridge barriers or miss long edges. Not an upper bound.
+154-162|Equation 3|analysis/a03_index_weights.py lines 27–44 and 113–121. a03 poi_budget_m. a09 parameters, raw Tourist_Corridor field. Population cap precedes scaling. Weights and visitor uplift are assumptions.
+164-168|Equation 4|Engine transit_kashmir_v3.py lines 529–547 and 5672–5689. Verify against the frozen version before release. Shares and trip rate are modelling inputs. A common calibration cannot identify each multiplier.
+172-176|Equation 5|Engine transit_kashmir_v3.py lines 741–744 and step beginning near 2510. Buffers, gate and endpoint limits are design choices. Distinguish S4 connected components.
+178|Intermediate places|a12 losers_summary.n_computable, excluded_routings, variants. One routing omitted. The counterfactual is unavailable.
+182-193|Table 2|a04 gvf_by_k and published_vs_objective_agreement, raw active CSV grouped by CMP_Trunk, Route_Type and Headway_Min. Engine lines 196–197 define 55% and allowed buckets. Actual frequencies use no 40 or 45 minute cases.
+197-209|Equations 6–8|analysis/fleet_model.py lines 78–154, engine lines 1394–1404 and 2047–2151. Bridge proxy already enters duration. Junction term outside congestion multiplier. Stop count floored with minimum one. Five measured cycles fixed. SSCL binding floors inferred in reproduction.
+213-215|Checks|a09 baseline_reproduction_decomposed, v04 route_coverage, survey_scan_check total. Recomputed scan quality uses private transcription. Human reading and study permissions pending.
+219-221|Simulation|a09 parameters, evidence_split, observed_pace_reconciliation, regime_definitions, n_mc, interval_definition. 5 measured and 84 imputed. Inference limited by sampled priors and unmeasured rural pace.
+227-229|Network|a10 active, snapping_cross_check, duplication.bands and most_duplicated_corridor. Single share = 1 − 0.53417. q01 D1_register_hygiene.max_permits_on_one_corridor. Count road traversals, not simultaneous vehicles.
+233-237|Figure 3|a02_catchment_bias.csv both relative differences, a02_network_catchments.json bias_per_route and bias_union. 746,547 divided by 2,339,393.75 = 31.9%. Dividing by 1,592,846.75 gives 46.9%. Use reduction, not unqualified overstatement.
+241|Spatial dependence|a11 morans.variants full_lattice.morans_I and p_sim for 2 and 5 km. Significance does not separate population clustering from service gaps.
+245-247|Composition|Raw service CSV. Count positive fleet rows by Action_Taken and Route_Type. Filter Regional_District and CMP_Trunk false. Class sums and row identity in checks.csv.
+251-253|Retention|q01 D1_register_hygiene, a12 losers_summary and a10 baseline. 614 + 30 = 644, 186 + 458 = 644, 186 − 30 = 156. Missing complete former geometries.
+257-266|Table 3|a11 frequent_network_coverage and any_service_reconciliation. The percentages are cumulative and cannot be added.
+270|Spares|Raw active CSV. Sum ceil(Cycle_Time_Min/Headway_Min) = 794. ceil(794 × 1.15) = 914. Deployment and depot feasibility untested.
+272|Benchmark|a16 placement, headline, predictions and extrapolation. M3 interval 162–8,181. Density below fitted range. Peer public fleets differ in scope. Do not use as validation.
+276-280|Figure 4|a04 gvf_by_k.3, kappa_matrix.jenks, published_vs_objective_agreement.confusion, excluding_sscl_backbone and high_priority_in_lowest_objective_tier. 127/186 and 124/156. All 20 are locked.
+284-288|Figure 5|a12 headline and losers_summary, a11 morans.uncovered_share. 31 locations out of 32 alternatives. The range covers eight choices and is not a confidence interval.
+292|Time bands|a05 peak_hour, month, peak_to_base_ratio and fleet_consequence by anchor and rule. Peak fleet held fixed by design. 9.4% sensitive to window.
+294|Boardings|a07 observed_backbone.readings. Daily boardings 31,869.39 divided by 3,840 one-way plan trips. Current divisor depends on trip definition.
+298-300|Transfers|a13 distribution_on_drawn_geometry and headline.text, breakeven.pairs. 1,273 direct, 7,342 one change, 1,396 multiple, 142 unreachable out of 10,153. Two break-even values cannot describe 68 pairs.
+304|Deadhead|a06 network and observed_day. 5,751.12 divided by (323,057.9 + 5,751.12). Alternative uses 99,673.15 service km. No measured depot distances.
+306|Costs provisional|a14 headline, envelope, exclusions and constants_table. Separate MPV treatment. Diesel and unit cost inputs unverified. No capital or separate crew budget.
+310-321|Table 4|a15 scenarios[0] to [5] in order. S2 is a bound. S4 does not resize survivors and removes 34 routes without direct qualifying overlap with their survivor. S5 only changes Urban.
+325-329|Survey|survey_intake.json pages, parts and survey_scan_check.json total. 142 × 2 + 2 = 286. 126 affirmative marks minus unmatched front = 125 paired with both apparent marks. Verify against originals, not consent clearance.
+335-339|Spatial validation|v01 sequence, verdict_pass_by_layer, route_scale and grid_scale. Declared OSM grid failed. Microsoft comparison followed and is exploratory.
+341|Operator|v02 verdict_summary, readings, route_rank and trip_count_definition. Two ratios are conditional. 21.5 km per recorded trip is nearer 22.6 km one-way than 45.2 km return, not proof of definition.
+345|Alignment|v04 route_coverage.graded_corroboration rows 1–4 and q01 D2_permit_activity. 183 any, 171 half, 137 four-fifths, 33 complete. 66 recurring is a separate test.
+347|Time error|q01 D6_travel_time and analysis/q01_data_quality.py lines 598–623 use five matches. v04 headline gives before and after retiming and eight partial matches. Direct MAPE checks in checks.csv.
+349|Speed|v04 headline, dwell.regression, cycle_cap and moving_speed. 14 matches for speed, 18 corridors for pace, 186 routes for cap. Mean signed bias can hide opposing errors.
+353-359|Figure 6|a09_mc_draws.csv columns fleet_A, fleet_B, fleet_B_moving and tier_agreement, a09_sobol_indices.csv ST, a09_route_tier_stability.csv. 14,336 Sobol evaluations. Distinguish median of draws from scenario S1.
+361|Future work|No expert panel or corridor enumeration established. Verify with field team.
+367-375|Policy inference|q01 D1, a12 losers and a04 protected exceptions. Candidate inspections, not demonstrated benefits.
+379-381|Interpretation|a02 bias_union, a16 placement. Local crossing and feeder interventions are proposed tests.
+385-387|Recommendation|v02 trip_count_definition and a07 observed_backbone. Define service-day and trip units before contracting.
+391-395|Research priorities|a09 ST indices and survey_scan_check. Sensitivity is conditional on selected priors, not an economic value-of-information calculation.
+399|Transferability|External mapping examples in literature.md. Application elsewhere remains a hypothesis.
+403-405|Funding|a15 funding_sequence and a15_funding_sequence.csv. Budget 303, used 299, next route needs five. 22.36% divided by 24.19% gives about 92%. Only five backbone routes funded. No operational feasibility established.
+407-415|Table 5|Author proposals, not statements of statutory powers. Authorities should verify mandates before implementation.
+419-423|Limitations|q01 D1, D4 and D5, a02 method_notes, a09 limitations, v04 scope. No causal inference.
+427-431|Conclusion|q01 corridor retention, a12 exposure screen, a09 fleet and stability results. Recommendations are conditional.

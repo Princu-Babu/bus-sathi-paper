@@ -1,5 +1,7 @@
 # MASTER CONTEXT — Kashmir Bus Route-Rationalisation Paper
 
+**17 December 2026** · [Check manuscript corrections, source locations and open questions](audit/december/README.md) before using older figures.
+
 **Read this first.** It is the single drop-in briefing for any teammate or AI assistant picking up the
 project: what it is, where everything lives, what is done, what is open, and the rules that must not be
 broken. **Rewritten 2026-09-30** after every analysis module had run. If a number here disagrees with

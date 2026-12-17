@@ -1,5 +1,7 @@
 # Kashmir bus service planning | Reference manuscript
 
+**17 December 2026** · [Check manuscript corrections, source locations and open questions](../../audit/december/README.md) before using older figures.
+
 [Read the PDF](manuscript.pdf) · [Edit the Word copy](manuscript.docx) · [Read the source](manuscript.md) · [Original coauthor sections](../sections/) · [Claim ledger](../CLAIM_LEDGER.md)
 
 This independent AI-assisted rewrite is a reference for the authors. The shared Google document was read only. Its eight main sections determine the sequence, including a separate study area, a separate validation section and a combined discussion and policy section. The two published examples informed the presentation of the survey, the distinction between findings and interpretation, and the move from operational evidence to recommendations. See the [2023 passenger satisfaction study](https://doi.org/10.1016/j.tranpol.2023.07.009) and [2025 shared mobility study](https://doi.org/10.1016/j.tranpol.2025.02.013). The editable layout is single-column. It does not reproduce the journal masthead or publisher typesetting.

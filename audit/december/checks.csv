@@ -1,0 +1,33 @@
+﻿Evidence,Operation,Actual,Expected,Status
+data/raw/Rationalised_Routes_Kashmir_v3.csv,"rows, active fleet>0, absorbed","[644, 186, 458]","[644, 186, 458]",PASS
+data/raw/Rationalised_Routes_Kashmir_v3.csv,HPV MPV LPV total,"[187, 754, 70, 1011]","[187, 754, 70, 1011]",PASS
+data/raw/Rationalised_Routes_Kashmir_v3.csv,per route split errors,0,0,PASS
+data/raw/Rationalised_Routes_Kashmir_v3.csv,CMP_Trunk routes and fleet,"[30, 283]","[30, 283]",PASS
+data/raw/Rationalised_Routes_Kashmir_v3.csv,sum ceil(cycle/headway),794,794,PASS
+data/raw/Rationalised_Routes_Kashmir_v3.csv,"headways 15,20,35,50","[30, 25, 69, 62]","[30, 25, 69, 62]",PASS
+data/raw/Rationalised_Routes_Kashmir_v3.csv,"route types Peri,Regional,Urban","[47, 71, 68]","[47, 71, 68]",PASS
+data/derived/a02_catchment_bias.csv,median 100*(E-N)/pop_euclid,37.4,37.4,PASS
+data/derived/a02_catchment_bias.csv,median 100*(E-N)/pop_net,59.7,59.7,PASS
+data/derived/a04_route_tiers.csv,joined rank agreement all and outside backbone,"[68.3, 79.5]","[68.3, 79.5]",PASS
+data/derived/a04_route_tiers.csv,"HP in lowest tier, protected subset","[20, 20]","[20, 20]",PASS
+data/derived/a09_mc_draws.csv,draws,5000,5000,PASS
+data/derived/a09_mc_draws.csv,fleet_A percentiles 5 50 95,"[989.0, 1013.0, 1058.0]","[989, 1013, 1058]",PASS
+data/derived/a09_mc_draws.csv,fleet_B percentiles 5 50 95,"[1130.0, 1182.0, 1266.0]","[1130, 1182, 1266]",PASS
+data/derived/a09_mc_draws.csv,fleet_B_moving percentiles 5 50 95,"[1093.0, 1182.0, 1342.0]","[1093, 1182, 1342]",PASS
+data/derived/a09_mc_draws.csv,tier_agreement percentiles 5 50 95,"[94.6, 97.3, 100.0]","[94.6, 97.3, 100]",PASS
+data/derived/a09_route_tier_stability.csv,rates strictly above 0.80,178,178,PASS
+data/derived/a09_sobol_indices.csv,fleet_A FLEET_SPARE_RATIO ST rounded,0.95,0.95,PASS
+data/derived/a09_sobol_indices.csv,fleet_B FLEET_SPARE_RATIO ST rounded,0.58,0.58,PASS
+data/derived/a09_sobol_indices.csv,fleet_B PACE_PERI ST rounded,0.3,0.3,PASS
+data/derived/a09_sobol_indices.csv,fleet_B PACE_URBAN ST rounded,0.15,0.15,PASS
+data/derived/a15_funding_sequence.csv,"within budget rows, fleet, final cumulative %","[63, 299, 22.4]","[63, 299, 22.4]",PASS
+data/derived/v04_corridor_comparison.csv,MAPE five plan_oneway_min,47.6,47.6,PASS
+data/derived/v04_corridor_comparison.csv,MAPE five plan_oneway_pub_min,25.6,25.6,PASS
+paper/literature_review/table1_final.csv,"corpus, full texts, equity none, full plans","[60, 46, 42, 6]","[60, 46, 42, 6]",PASS
+data/derived/survey_scan_check.json,sum parts fronts,143,143,PASS
+data/derived/survey_scan_check.json,sum parts paired,142,142,PASS
+data/derived/survey_scan_check.json,sum parts yes_marks,126,126,PASS
+data/derived/survey_scan_check.json,sum parts blank,17,17,PASS
+data/derived/survey_scan_check.json,sum parts paired_both_marks,125,125,PASS
+data/derived/survey_scan_check.json,sum parts b2_numeric,143,143,PASS
+data/derived/survey_scan_check.json,sum parts ocr_exact_pairs,20,20,PASS

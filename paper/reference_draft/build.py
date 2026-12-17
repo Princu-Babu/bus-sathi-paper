@@ -34,6 +34,10 @@ def _normalise_figure_markers(md: str) -> str:
 
 
 def _renumber_caption(key: str, caption: str) -> str:
+    if key == "2":
+        return "**Figure 1.** Data intensity and planning output in the 56 studies coded on both dimensions. All six full plans were coded at level 4."
+    if key == "6":
+        return "**Figure 3.** Route catchments under straight-line and walking access. The median reduction is 37.4% of the straight-line count. Relative to the walking count, the median excess is 59.7%."
     # The source figure captions are keyed to the full paper; this compact
     # reference draft presents only six figures, numbered in marker order.
     number = {value: name for name, value in FIGURE_KEYS.items()}[key]
