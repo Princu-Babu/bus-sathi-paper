@@ -146,7 +146,8 @@ P("The Srinagar City Bus Passenger Survey asks passengers to describe their usua
   "The form allows the current journey to serve as the baseline if new routes have yet to start. A completed pair of columns therefore cannot establish when a passenger experienced a change or which service changed."),
 P("Fieldwork details for author confirmation. Interviews took place during [dates and times] at [stops and routes]. The team recruited [eligible travellers] using [sampling procedure]. The comparison concerns [service change and start date]. The columns record [recalled journeys, repeated interviews or another comparison]."),
 P("Research ethics. [Reviewing institution and approval or exemption reference]. Interviewers documented consent through [procedure], with [age eligibility and safeguards]. Permission to report aggregate findings covers [approved uses]."),
-P("We checked the page inventory against the transcriptions and reviewed the extraction flags before calculating any passenger statistics. We kept unmatched pages separate. The questionnaire played no part in selecting corridors, setting headways or sizing the fleet."),
+P("We read the scanned questionnaires directly, using the PDF part and page to link each front to the following reverse within a file. We left the loose sides at the file boundary unlinked. The printed form distinguishes walking time (B1) from waiting at the stop (B2) and specifies age 18 or over on the reverse.",
+  "We compared two AI-assisted readings of B2 and revisited conflicting readings on enlarged scans. We counted agreement with the spreadsheet only when both entries matched the page. Visible survey marks still require field-team confirmation. No passenger responses entered the network or fleet calculations."),
 {refs: true},
 ];
 module.exports = BLOCKS.map(b => (b.eq ? { why: "See the v6 justification.", ev: "eq_sizes_v6.json", ...b } : b));

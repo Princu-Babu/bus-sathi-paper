@@ -230,11 +230,15 @@ The four batches contain 286 scanned pages. The transcriptions list 142 forms wi
 and two single pages. One batch ends with a first page and the next begins with a second page.
 The 144 spreadsheet rows therefore cannot be used as a passenger count `[CL-67]`.
 
-Every row carries a review flag. For waiting time at the stop, only five rows contain numeric
-entries that the extraction software marked as clear in both columns `[CL-68]`. Those flags
-describe handwriting recognition. They give no assurance that a route change occurred between
-the reported journeys. We withhold estimates of changes in waiting time, fares and satisfaction
-pending verification of the forms and field protocol.
+Direct reading recovered both waiting-time entries on all 143 front pages. The spreadsheet
+matched both entries on only 20 pages [CL-69]. Its five high-confidence pairs [CL-68] therefore
+describe the extraction software's performance, not the number of legible responses.
+
+The participation box showed a Yes mark on 126 front pages and no clear selection on 17.
+Of the paired forms, 125 showed both a Yes mark and a mark beside the printed adult-age
+statement [CL-69]. These are counts of marked forms. We cannot yet establish which journeys
+preceded an actual service change or whether the field protocol permits their inclusion.
+We therefore defer estimates of passenger outcomes.
 
 > **[Author template for verified survey results]** Of [unique forms] screened, [eligible respondents]
 > met the inclusion criteria. For [outcome], [paired responses] travellers reported both periods

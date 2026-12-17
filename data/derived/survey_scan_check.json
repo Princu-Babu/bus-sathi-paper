@@ -1,0 +1,49 @@
+{
+  "parts": {
+    "04": {
+      "fronts": 36,
+      "paired": 36,
+      "yes_marks": 28,
+      "blank": 8,
+      "paired_both_marks": 28,
+      "b2_numeric": 36,
+      "ocr_exact_pairs": 4
+    },
+    "05": {
+      "fronts": 36,
+      "paired": 36,
+      "yes_marks": 32,
+      "blank": 4,
+      "paired_both_marks": 32,
+      "b2_numeric": 36,
+      "ocr_exact_pairs": 5
+    },
+    "09": {
+      "fronts": 36,
+      "paired": 35,
+      "yes_marks": 34,
+      "blank": 2,
+      "paired_both_marks": 33,
+      "b2_numeric": 36,
+      "ocr_exact_pairs": 6
+    },
+    "10": {
+      "fronts": 35,
+      "paired": 35,
+      "yes_marks": 32,
+      "blank": 3,
+      "paired_both_marks": 32,
+      "b2_numeric": 35,
+      "ocr_exact_pairs": 5
+    }
+  },
+  "total": {
+    "fronts": 143,
+    "paired": 142,
+    "yes_marks": 126,
+    "blank": 17,
+    "paired_both_marks": 125,
+    "b2_numeric": 143,
+    "ocr_exact_pairs": 20
+  }
+}

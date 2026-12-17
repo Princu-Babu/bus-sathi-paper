@@ -68,7 +68,7 @@ committed; tiles themselves re-downloadable).
 | `data/raw/` | frozen inputs, hashed in `data/MANIFEST.md` |
 | `data/derived/` | every module's JSON/CSV output — the only source prose may quote |
 | `paper/sections/` | manuscript, one file per section (00 Abstract … 08 Conclusions) |
-| `paper/CLAIM_LEDGER.md` | every number → module (CL-01…CL-68) |
+| `paper/CLAIM_LEDGER.md` | every number → module (CL-01…CL-69) |
 | `paper/PENDING_DECISIONS.md/.pdf` | the decision queue; Part G is current |
 | `paper/WORD_BUDGET_PLAN.md` | proposed cuts to reach the journal's 8,000-word limit |
 | `paper/COAUTHOR_CITATION_MAP.md` | citation keys for the co-author sections |

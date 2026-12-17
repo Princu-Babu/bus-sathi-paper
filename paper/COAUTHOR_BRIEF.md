@@ -26,9 +26,18 @@ Prashant and Misti can complete results first. Avny, Krishnan and Prashant can t
 
 The [intake audit](../data/derived/survey_intake.json) counts files and transcription quality (CL-67–68). Parts 04 and 05 each contain 36 paired forms. Parts 09 and 10 each contain 35 pairs plus one loose side. Verify the boundary against the original forms before joining them. Check duplicate forms independently of the handwritten numbers. Neither 142 paired forms nor 144 spreadsheet rows establishes the number of eligible people.
 
-The form labels B1 as walking time to the stop. The workbook mislabels it as waiting. B2 covers waiting at the stop. Only five B2 pairs carry two clear numeric extraction flags. Every row needs some review. No row has both affirmative consent and age confirmation in the extraction. Missing ticks cannot establish refusal or permission. Consult the field protocol, verify marks against the scans and exclude refusals and unresolved eligibility before analysing answers.
+The [direct PDF review](../data/derived/survey_scan_check.json) supersedes the workbook for legibility (CL-69). B1 asks about walking to the stop, B2 about waiting there. The printed age check says 18 or over. The workbook mislabels both B1 and the age threshold. Of 143 front pages, 126 show a Yes mark and 17 have no clear selection. Among paired forms, 125 show both participation and adult-age marks. Do not interpret a mark as ethics approval or permission to publish.
 
-1. **Field team** — Confirm all batches, dates, stops, recruitment, eligibility, consent procedure, ethics determination and permission to publish aggregates. Identify the affected service, start date and meaning of each column. Keep the August observations in decision A2 separate unless provenance links them.
+| PDF part | Fronts with readable B2 pairs | Both values match workbook | Paired forms with both marks |
+|---|---:|---:|---:|
+| 04 | 36 | 4 | 28 |
+| 05 | 36 | 5 | 32 |
+| 09 | 36 | 6 | 33 |
+| 10 | 35 | 5 | 32 |
+
+We read the page images before comparing the workbook values. We inspected enlarged crops for disagreements and rotated inverted reverse pages. These were AI-assisted readings, pending human verification. Other trip measures have only a preliminary transcription. Satisfaction ratings and free text have not been verified. A visible mark near a box can be ambiguous. Check the original sheets before defining the sample.
+
+1. **Field team** — Confirm all batches, dates, stops, recruitment, eligibility, consent procedure, ethics determination and permission to publish aggregates. Identify the affected service, start date and meaning of each column. Ask whether part 10 covers a different location, survey round or service before pooling the batches. Keep the August observations in decision A2 separate unless provenance links them.
 2. **Data team** — Independently transcribe eligible forms twice, reconcile differences against the scans and retain a restricted correction log. Distinguish missing, cannot recall and zero. Separate baseline-only forms from confirmed comparisons. Keep raw scans, free text and trip endpoints out of Git.
 3. **Results team** — For each measure show the eligible denominator, missing pairs and complete pairs. For times and fares report the median within-person difference and interquartile range. For ordered ratings show how many improved, stayed the same or worsened. Check scale direction and omit inapplicable responses. Label retrospective reports explicitly. No extrapolation to the Division or causal attribution to the plan.
 
@@ -43,4 +52,4 @@ The form labels B1 as walking time to the stop. The workbook mislabels it as wai
 | §7 | Discuss how walking and waiting can move in opposite directions. Check the implications for people who lose access. Avoid attributing survey answers to an unverified intervention. |
 | Abstract and §8 | Add a passenger finding only after the eligibility, timing and transcription checks. Keep fleet uncertainty visible. |
 
-The draft remains over the journal word budget. Resolve [author decisions](PENDING_DECISIONS.md), including ethics, contributions and anonymisation, before submission. To reproduce the intake locally, run `.venv/Scripts/python.exe tools/survey_intake.py E:/survey` with openpyxl and pypdfium2 installed. The script prints aggregate diagnostics only.
+The draft remains over the journal word budget. Resolve [author decisions](PENDING_DECISIONS.md), including ethics, contributions and anonymisation, before submission. For the original OCR audit run `.venv/Scripts/python.exe tools/survey_intake.py E:/survey`. To reproduce the comparison run `.venv/Scripts/python.exe tools/survey_scan_check.py E:/survey` with openpyxl and pypdfium2 installed. This requires the restricted scan_review.csv transcription alongside the original files. The script compares readings and does not perform handwriting recognition. Both commands print aggregate diagnostics only.
