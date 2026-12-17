@@ -5,7 +5,7 @@
 **Study Area:** Kashmir Division (10 districts), Jammu & Kashmir, India  
 **Operational Baseline:** Kashmir Valley v3.4.5 (`outputs_v3.4.5`)
 
-All analytical code, data manipulation scripts, figure-generation scripts, and tabular outputs in this paper companion repository are open source and fully reproducible. Input datasets used in this study derive from publicly accessible open-data portals, official government records, and academic research data-sharing arrangements.
+The review branch provides analysis code, derived results and reproducibility inputs. Raw passenger forms, licensed articles and linked driver schedules are restricted.
 
 This document details the provenance, licensing, redistribution status, and accession procedures for all primary data sources.
 
@@ -60,15 +60,15 @@ This document details the provenance, licensing, redistribution status, and acce
 
 ### 2.5 Bus Sathi Driver GPS Telemetry (`gps/`)
 - **Custodian:** Bus Sathi mobile dispatch platform (`E:\bus-sathi-trace`).
-- **Dataset:** Passive smartphone GPS telemetry collected from operating bus drivers along 18 key transit corridors in Kashmir Valley during February–June 2026 (~157 drivers, 1,213 sessions; see the trace repository README).
+- The source records span February–June 2026 and represent 157 accounts and 855 driver-days, as recorded in driver_days_deidentified.meta.json.
 - **Datasets Staged in `data/raw/gps/`:**
   - `reality_check.csv`: Planned vs. measured one-way operating runtimes across matched corridors.
   - `corridor_profiles.csv`: Empirical moving speeds, effective speeds, and dwell time proportions.
   - `route_evidence.csv`: Spatial coverage of planned routes by observed vehicle trajectories (`obs_frac`).
   - `permit_observed.csv`: Recurrent service corroboration status per permit route.
   - `geometry_divergence.csv`: Corridors exhibiting route alignment divergence.
-  - `driver_days.csv`: Driver active service window and shift duration telemetry.
-- **Scope & Methodological Limits:** GPS telemetry validates only the physical and operational supply chain (route geometry, congestion multipliers, dwell times, and cycle times). **GPS data contains no passenger boarding counts or latent demand signal and cannot validate ridership.** Five corridors were used by engine v3.4.5 for cycle correction and are explicitly marked *in-sample*; 9 partial corridors are evaluated *out-of-sample*.
+  - driver_days_deidentified.csv and driver_days_deidentified.meta.json supply independently sorted distributions and summary counts. Values across columns have no joint meaning. See the [export script](tools/deidentify_driver_days.py).
+- **Scope & Methodological Limits:** GPS telemetry validates only the physical and operational supply chain (route geometry, congestion multipliers, dwell times, and cycle times). **GPS data contains no passenger boarding counts or latent demand signal and cannot validate ridership.** Five corridors were used by engine v3.4.5 for cycle correction and are explicitly marked *in-sample*. See [validation notes](audit/december/locators.txt) for sample definitions.
 
 ### 2.6 Census of India (2011)
 - **Custodian:** Office of the Registrar General & Census Commissioner, Ministry of Home Affairs, Government of India.

@@ -27,14 +27,14 @@
     },
     "distinct_runs_total": {
       "derived": true,
-      "source": "data/raw/gps/driver_days.csv: sum of n_runs over driver-days",
+      "source": "data/raw/gps/driver_days_deidentified.csv: sum of n_runs over driver-days",
       "unit": "distinct service runs after segmentation, before map-match gating",
       "value": 2526
     },
     "driver_days": 855,
     "drivers_distinct": {
-      "derived": true,
-      "source": "data/raw/gps/driver_days.csv: distinct values of the driver column",
+      "derived": false,
+      "source": "data/raw/gps/driver_days_deidentified.meta.json: n_drivers",
       "unit": "hashed app driver identifier (driverId, falling back to e-mail then name; trace-repo src/pull_cache.py:24): an account, not a device and not a verified individual",
       "value": 157
     },

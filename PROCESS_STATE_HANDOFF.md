@@ -1,5 +1,7 @@
 # Kashmir Route Rationalisation Study — Process State & Session Handoff
 
+**18 December 2026** · [Start here](START_HERE.md) · [AI handoff](CONTINUE_IN_CODEX.md) · [Links](LINKS.md) · [Current manuscript](paper/reference_draft/manuscript.pdf)
+
 **Timestamp:** 2026-09-03T17:05:00+05:30  
 **Workspace:** `E:\kash-paper`  
 **Target Manuscript:** *Planning What You Cannot Count: An Open-Data Framework for Bus Route Rationalisation and Fleet Sizing under Demand-Data Scarcity* (*Transport Policy*)  

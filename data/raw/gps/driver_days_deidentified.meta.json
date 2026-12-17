@@ -1,0 +1,9 @@
+{
+  "n_driver_days": 855,
+  "n_drivers": 157,
+  "n_calendar_days": 131,
+  "first_day": "2026-02-06",
+  "last_day": "2026-06-29",
+  "median_days": 2.0,
+  "note": "Each column sorted independently. Never join across columns or interpret a row as a shift."
+}

@@ -1,5 +1,7 @@
 # STATUS — Kashmir Route-Rationalisation Paper
 
+**18 December 2026** · [Start here](START_HERE.md) · [AI handoff](CONTINUE_IN_CODEX.md) · [Links](LINKS.md) · [Current manuscript](paper/reference_draft/manuscript.pdf)
+
 Single source of truth for project state. Updated at the end of each working session. Anything not listed here as **DONE** is not done, regardless of what exists on disk.
 
 - **Repo:** `E:\kash-paper` (paper companion; ready for git init)

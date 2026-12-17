@@ -79,7 +79,13 @@ def test_old_run_key_kept_but_labelled_as_incidences(out, ):
 def test_driver_counts_consistent_and_within_derivable_bounds(out):
     dd = pd.read_csv(next(p for p in (GPS / "driver_days.csv", GPS / "driver_days_deidentified.csv")
                           if p.exists()))
-    assert out["corpus"]["drivers_distinct"]["value"] == int(dd["driver"].nunique())
+    if "driver" in dd:
+        expected = int(dd["driver"].nunique())
+    else:
+        assert set(dd) == {"n_runs", "service_min", "first_start", "last_end"}
+        assert all(dd[c].is_monotonic_increasing for c in dd)
+        expected = json.loads((GPS / "driver_days_deidentified.meta.json").read_text())["n_drivers"]
+    assert out["corpus"]["drivers_distinct"]["value"] == expected
     assert "account" in out["corpus"]["drivers_distinct"]["unit"]
     private = out["corpus"]["private_one_off_check"]
     assert private["derived"] is False

@@ -1,5 +1,7 @@
 # MASTER CONTEXT — Kashmir Bus Route-Rationalisation Paper
 
+**18 December 2026** · [Start here](START_HERE.md) · [AI handoff](CONTINUE_IN_CODEX.md) · [Links](LINKS.md) · [Current manuscript](paper/reference_draft/manuscript.pdf)
+
 **17 December 2026** · [Check manuscript corrections, source locations and open questions](audit/december/README.md) before using older figures.
 
 **Read this first.** It is the single drop-in briefing for any teammate or AI assistant picking up the

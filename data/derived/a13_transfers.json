@@ -17,7 +17,7 @@
       "service_min_median": 217.0,
       "service_min_p25": 87.3,
       "service_min_p75": 410.65,
-      "source": "data/raw/gps/driver_days.csv (Bus Sathi driver GPS, Feb-Jun 2026)",
+      "source": "data/raw/gps/driver_days_deidentified.csv (Bus Sathi driver GPS, Feb-Jun 2026)",
       "transferability_note": "The duty factor is measured on SSCL e-bus drivers who carry the app, a self-selected subset of one operator. It is NOT a measurement of permit-holder (private minibus) operations. Applying it to the permit baseline assumes permit buses run the same fraction of the day; that assumption is untested. Observed service minutes are a lower bound on true duty (partial app capture)."
     },
     "max_register_rows_on_one_od": 42,

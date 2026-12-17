@@ -277,11 +277,12 @@ def observed_duty_factor() -> dict:
         n_drivers, n_days = int(dd["driver"].nunique()), int(dd["day"].nunique())
         med_days_per_driver = float(dd.groupby("driver")["day"].nunique().median())
     else:
-        # Public release: driver identifiers and dates removed, rows shuffled;
+        # Public release: driver identifiers and dates removed, columns sorted independently;
         # the two counts that need them are carried in a sidecar
         # (tools/deidentify_driver_days.py).
         dd = pd.read_csv(gps / "driver_days_deidentified.csv")
         meta = json.loads((gps / "driver_days_deidentified.meta.json").read_text(encoding="utf-8"))
+        med_days_per_driver = meta.get("median_days")
         n_drivers, n_days = int(meta["n_drivers"]), int(meta["n_calendar_days"])
     fs = pd.to_timedelta(dd["first_start"] + ":00").dt.total_seconds() / 60
     le = pd.to_timedelta(dd["last_end"] + ":00").dt.total_seconds() / 60
@@ -297,7 +298,7 @@ def observed_duty_factor() -> dict:
         duty_median=round(float(dd["service_min"].median()) / window, 4),
         duty_p75=round(float(dd["service_min"].quantile(0.75)) / window, 4),
         runs_per_vehicle_day_median=float(dd["n_runs"].median()),
-        source="data/raw/gps/driver_days.csv (Bus Sathi driver GPS, Feb-Jun 2026)",
+        source=("data/raw/gps/driver_days.csv" if "driver" in dd else "data/raw/gps/driver_days_deidentified.csv") + " (Bus Sathi driver GPS, Feb-Jun 2026)",
         median_calendar_days_per_driver=med_days_per_driver,
         sample_statement=(
             f"{len(dd)} driver-days from {n_drivers} drivers over {n_days} calendar "

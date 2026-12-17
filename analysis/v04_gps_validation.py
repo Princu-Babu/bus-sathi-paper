@@ -674,7 +674,15 @@ def corpus_accounting(ev: pd.DataFrame, dd: pd.DataFrame, dd_name: str) -> dict:
     """Run and driver counts that each state what they count, where they come from, and whether derived."""
     incid = int(ev["n_runs"].sum())
     distinct = int(dd["n_runs"].sum())
-    drivers = int(dd["driver"].nunique())
+    private = "driver" in dd
+    if private:
+        drivers = int(dd["driver"].nunique())
+        first, last = str(dd.day.min()), str(dd.day.max())
+    else:
+        import json
+        meta = json.loads((C.RAW / "gps/driver_days_deidentified.meta.json").read_text())
+        drivers = meta["n_drivers"]
+        first, last = meta["first_day"], meta["last_day"]
     return dict(
         route_incidences=dict(
             value=incid, derived=True,
@@ -692,13 +700,14 @@ def corpus_accounting(ev: pd.DataFrame, dd: pd.DataFrame, dd_name: str) -> dict:
             confirmed_by="PRIVATE_ONE_OFF_CHECK.runs_clean (private file, one-off count)"),
         incidences_per_distinct_run=round(incid / distinct, 1),
         drivers_distinct=dict(
-            value=drivers, derived=True,
-            source=f"data/raw/gps/{dd_name}: distinct values of the driver column",
+            value=drivers, derived=private,
+            source=(f"data/raw/gps/{dd_name}: distinct values of the driver column" if private
+                    else "data/raw/gps/driver_days_deidentified.meta.json: n_drivers"),
             unit=("hashed app driver identifier (driverId, falling back to e-mail then name; "
                   "trace-repo src/pull_cache.py:24): an account, not a device and not a "
                   "verified individual")),
         driver_days=int(len(dd)),
-        first_day=str(dd["day"].min()), last_day=str(dd["day"].max()),
+        first_day=first, last_day=last,
         conflicting_statements=[
             dict(statement="~180 self-selected drivers",
                  source="E:/bus-sathi-trace/AUDIT.md:12",

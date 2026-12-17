@@ -1,5 +1,15 @@
 # ── Python & Bytecode ────────────────────────────────────────────────────────
 __pycache__/
+# Restricted author materials, outside the public handoff
+/data/raw/gps/driver_days.csv
+/paper/references_pdf/
+/survey/
+/Google_document/
+/Transport_Policy_Kathuria/
+/Earlier_sources/
+/private/
+*.password.txt
+Bus_Sathi*.zip
 *.py[cod]
 *$py.class
 *.so
