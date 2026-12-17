@@ -4,7 +4,7 @@ import pandas as pd, numpy as np, json, re, sys, subprocess, csv
 A=Path('audit/december')
 D=Path('data/derived')
 P=Path('paper/reference_draft/manuscript.md')
-if hashlib.sha256(P.read_text(encoding='utf8').encode()).hexdigest()!='876e166d5dabec9945a9be8b6915c51128f4f009caccefa9098a7448ffbe9442':
+if hashlib.sha256(P.read_text(encoding='utf8').encode()).hexdigest()!='23098d8d43caf4b0276ea54b8557e004e2bf89de87d61554a4c11ce8018356fd':
  raise ValueError('Review locators.txt against the edited manuscript before updating its digest.')
 def save(p,rows):
  with p.open('w',encoding='utf-8-sig',newline='') as f:csv.writer(f).writerows(rows)
@@ -89,7 +89,11 @@ lines=[['Version','Source','Lines','Section','Text','Numeric strings','Citation 
 lines[0].append('Revised source notes')
 mapping.update({'4.2':'1,2,24,55','4.3':'26,27,28,42,44','4.4':'20,59','4.5':'30,59,54','4.6':'8,9,45,59','4.7':'37,39,59,36','4.8':'31,36,55,59','4.9':'18,35,53,54,67,68,69','4.10':'56,57,58'})
 old.update({'4.2':'11,18,20,54','4.3':'1,2,24,55','4.11':'56,57,58','4.12':'67,68,69'})
+revised=dict(mapping)
+revised.update({'5.1':'1,2,3','5.2':'40','5.3':'26,27,28,29','5.4':'70','5.5':'1,6,8,36','5.6':'37,38,39,42,43','5.7':'36,48,56,60','5.8':'1,8,40,45','5.9':'44,45','5.10':'42,43,45','5.12':'41,49,50,51','6.2':'53,54,55,56,57,58,15,16,17,18,19,31,32,33,34,35','6.3':'53,54,55,56,57,58'})
+files[70]=['data/derived/a03_index_weights.json']
 def index(ver,path,text):
+ source_map=revised if ver=='Revised' else mapping
  section='0'; legacy=ver=='Original'; content=text.splitlines()
  for block in re.finditer(r'(?m)^[^\n]+(?:\n[^\n]+)*',text):
   start=text.count('\n',0,block.start())+1
@@ -97,7 +101,7 @@ def index(ver,path,text):
   if not chunk.strip():continue
   h=re.match(r'^#+\s+(\d+(?:\.\d+)?)',chunk)
   if h:section=h[1]
-  ids=list(map(int,(old.get(section) if legacy and section in old else mapping.get(section,mapping.get(section.split('.')[0],'1'))).split(',')))
+  ids=list(map(int,(old.get(section) if legacy and section in old else source_map.get(section,source_map.get(section.split('.')[0],'1'))).split(',')))
   explicit=re.findall(r'CL-(\d+)',chunk)
   if explicit:ids=list(map(int,explicit))
   citations=re.findall(r'@([\w:-]+)',chunk)

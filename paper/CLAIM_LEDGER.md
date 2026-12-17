@@ -513,3 +513,7 @@ The 11 predeclared engine parameters swept in one-at-a-time (OAT) sensitivity an
 | **V4** | Supply-side GPS validation | Driver-GPS trace logs (2,526 service runs) | MAPE on runtime & pace; rank corr | MAPE $< 20\%$, $\rho > 0.50$ | Moving speed passes (+1.4%); Dwell fails (61.6% MAPE) | Established (`v04`) |
 | **V5** | Sobol' global sensitivity | 15,360 Saltelli evaluations | First- and total-order indices | Bootstrap 95% CI | Fleet B driven by spare ratio (0.55) and observed pace (0.45 combined); tiers by population weight (0.93) `[CL-58]` | Executed (`a09`) |
 | **V6** | Decision robustness | 5,000 Monte Carlo draws with GPS pace prior | Fleet 90% interval; tier stability | Stability $> 80\%$ | Fleet 989–1,058 (as specified) / 1,130–1,266 (observed pace); tier agreement 97.8%, 96.2% of routes stable `[CL-56, CL-57]` | Executed (`a09`); tiers pass, fleet interval excludes 1,011 at observed pace |
+
+## CL-70 — Route-level association, pedestrian network
+
+Section 5.4. In data/derived/a03_index_weights.json, by_variant.net.spearman_rho = 0.8910259389609949, reported as 0.891. Association between population and opportunities cannot validate passenger demand.

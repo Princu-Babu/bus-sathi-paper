@@ -15,7 +15,7 @@ sys.path.insert(0, str(PAPER))
 import build_manuscript_docx as WB  # noqa: E402
 import citations as CI  # noqa: E402
 
-TITLE = "Bus route rationalisation and fleet sizing without a passenger demand matrix: Evidence from Kashmir Division, India"
+TITLE = "Planning What You Cannot Count: An Open-Data Framework for Bus Route Rationalisation and Fleet Sizing under Demand-Data Scarcity"
 FIGURE_MARKER = re.compile(r"^\s*\[FIGURE\s+([0-9]+[A-Za-z]?)\]\s*$", re.I)
 FIGURE_KEYS = {"1": "2", "2": "3", "3": "6", "4": "7", "5": "8", "6": "9"}
 
@@ -71,6 +71,7 @@ def _build_docx(source: Path, output: Path) -> tuple[Path, list[str]]:
     r.font.color.rgb = WB.RGBColor(0x66, 0x66, 0x66)
 
     text = source.read_text(encoding="utf-8")
+    text = text.removeprefix("# " + TITLE + "\n\n")
     markers = [m.group(1) for line in text.splitlines() if (m := FIGURE_MARKER.match(line))]
     if markers != list(FIGURE_KEYS):
         raise ValueError(f"Check figure numbering: {markers}")

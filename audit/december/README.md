@@ -1,10 +1,10 @@
-# Evidence review • 17 December 2026
+# Evidence review • 18 December 2026
 
 Use the [revised manuscript](../../paper/reference_draft/manuscript.md) with this review. Where the older [claim ledger](../../paper/CLAIM_LEDGER.md), original sections or earlier PDFs differ, reconcile the values below before quoting them. The earlier work remains intact. This is a working record for authors. A successful calculation does not establish that the inputs represent real service.
 
 ## How to challenge a sentence
 
-1. Filter [line_index.csv](line_index.csv) by Version and Lines, or search Text for the phrase. Revised covers 656 fragments, 721fb07 covers 632 and Original covers 1,560 across nine Markdown files. Lines refer to Markdown, not PDF pagination. A row may be a sentence, heading, table row, equation or part of a paragraph.
+1. Filter [line_index.csv](line_index.csv) by Version and Lines, or search Text for the phrase. Revised covers 669 fragments, 721fb07 covers 632 and Original covers 1,560 across nine Markdown files. Lines refer to Markdown, not PDF pagination. A row may be a sentence, heading, table row, equation or part of a paragraph.
 2. Read **Revised source notes** first. [locators.txt](locators.txt) links revised line ranges to fields, formulas and limits. Resolve codes such as a09 in [derived results](../../data/derived/). For original §§1, 3 and 7 see [original.md](original.md). For §2 see [literature.md](literature.md). Check other original sections against the revised topic and the underlying files. Prior drafts can contain superseded results.
 3. Ledger pointers and file candidates are inferred from section context unless the paragraph specifies a claim ID. Citation keys can apply to the whole paragraph. Challenges are keyword prompts, including some false positives on corrected wording. Numeric strings include section numbers and years and may miss words, signs or mathematical notation. An empty flag is not a pass.
 4. Trace the row back to the file and field, check units and inclusion criteria, then record the source page, table or calculation and reviewer before signing off. Assertions about institutions, people and deployment require primary records. Conditional recommendations are author judgements.
@@ -14,13 +14,13 @@ Use the [revised manuscript](../../paper/reference_draft/manuscript.md) with thi
 
 | Topic | Defensible reading | Evidence |
 |---|---|---|
-| Service inventory | 644 model rows include the backbone. 186 active plus 458 absorbed. Fleet 187 + 754 + 70 = 1,011. The 794 sum of route ceilings precedes reserves and operational floors. | Raw rationalised CSV, checks, L245–270 |
-| Access | Median reduction with Euclidean denominator 37.4%. Median excess with walking denominator 59.7%. Network union reductions use a different calculation. Modelled exposure of 3,822–13,087 residents cannot measure riders displaced. | a02, a12, L233–237 and 284–288 |
-| Priorities | All 20 high-priority routes assigned the lowest analytical tier are protected backbone routes. | a04 joined to raw routes, L276–280 |
-| Simulation | Replace 97.8% and 179 with 97.3% median agreement and 178 routes strictly above 80% stability. 5,000 draws and 14,336 Sobol evaluations refer to different experiments. Fleet 5th–95th percentiles A 989–1,058, B 1,130–1,266, moving variant 1,093–1,342. Reserve total effects 0.95 and 0.58. | a09 draws, stability and indices, L353–359 |
-| Validation | Initial OSM grid correlation 0.312 failed. Microsoft was exploratory. Trip definitions reverse the operator benchmark direction. Signed GPS bias of +1.4% can coexist with 28.4% mean absolute percentage error. Five retimed routes cannot validate all routes. | v01, v02, v04, q01, L335–349 |
-| Service and costs | Avoid a common 31.4-minute threshold. Gross cost ranges are conditional on operating day and vehicle assumptions. The 303-bus budget funds 299 buses across 63 routes. | a13, a14, a15, L298–306 and 403–405 |
-| Passenger forms | 143 fronts, 142 pairs, 126 apparent yes marks and 125 paired forms with both apparent marks. Only 20 exact OCR pairs on the two checked fields. No approval or participation inference. | survey_scan_check, L325–329 |
+| Service inventory | 644 model rows include the backbone. 186 active plus 458 absorbed. Fleet 187 + 754 + 70 = 1,011. The 794 sum of route ceilings precedes reserves and operational floors. | Raw rationalised CSV, checks, see locators.txt |
+| Access | Median reduction with Euclidean denominator 37.4%. Median excess with walking denominator 59.7%. Network union reductions use a different calculation. Modelled exposure of 3,822–13,087 residents cannot measure riders displaced. | a02, a12, see locators.txt and 284–288 |
+| Priorities | All 20 high-priority routes assigned the lowest analytical tier are protected backbone routes. | a04 joined to raw routes, see locators.txt |
+| Simulation | Replace 97.8% and 179 with 97.3% median agreement and 178 routes strictly above 80% stability. 5,000 draws and 14,336 Sobol evaluations refer to different experiments. Fleet 5th–95th percentiles A 989–1,058, B 1,130–1,266, moving variant 1,093–1,342. Reserve total effects 0.95 and 0.58. | a09 draws, stability and indices, see locators.txt |
+| Validation | Initial OSM grid correlation 0.312 failed. Microsoft was exploratory. Trip definitions reverse the operator benchmark direction. Signed GPS bias of +1.4% can coexist with 28.4% mean absolute percentage error. Five retimed routes cannot validate all routes. | v01, v02, v04, q01, see locators.txt |
+| Service and costs | Avoid a common 31.4-minute threshold. Gross cost ranges are conditional on operating day and vehicle assumptions. The 303-bus budget funds 299 buses across 63 routes. | a13, a14, a15, see locators.txt and 403–405 |
+| Passenger forms | 143 fronts, 142 pairs, 126 apparent yes marks and 125 paired forms with both apparent marks. Only 20 exact OCR pairs on the two checked fields. No approval or participation inference. | survey_scan_check, see locators.txt |
 
 ## Evidence still needed
 
