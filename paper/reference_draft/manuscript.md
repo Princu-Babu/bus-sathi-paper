@@ -1,0 +1,431 @@
+# Abstract
+
+When several bus permits specify the same terminals, replacing them with a single scheduled service may appear to eliminate duplication. The consequences for passengers depend on the intermediate stops retained and the frequency that operators can sustain. This study examines how far a planning authority can resolve these questions without a passenger origin–destination matrix. We reconstruct a proposed bus network for Kashmir Division, India, using permit and timetable records, gridded population, mapped destinations and road networks. We then examine how pedestrian access, observed bus speeds and alternative operating assumptions affect the proposal. The plan retains 156 of 157 existing terminal pairs. Nevertheless, an estimated 13,087 residents near omitted intermediate points fall outside the walking catchment of the retained services. Accounting for pedestrian connections reduces estimated population coverage from 35.5% to 24.2%. Route classification agrees with the analytical baseline in a median 97.8% of cases across simulations. Fleet requirements are more sensitive to the treatment of travel time. The central 90% of simulations span 989–1,058 buses under the specified operating rules and 1,130–1,266 when urban and peri-urban cycles incorporate observed pace. These findings support a staged approach in which authorities review intermediate stops before consolidating permits and measure round-trip times before committing to a fleet.
+
+**Keywords** Bus network planning, route rationalisation, pedestrian accessibility, fleet requirements, public transport policy, Kashmir
+
+# 1. Introduction
+
+## 1.1 Urban bus provision in India
+
+For a passenger travelling from a residential neighbourhood to a hospital, the useful information on a bus permit is often the name of an intermediate stop. For the issuing authority, the same permit may be indexed by its terminals. This difference has practical consequences. A review organised around terminal pairs can identify several services as duplicates even when each serves a different neighbourhood. Conversely, a register containing many entries for a busy corridor can give little indication of how long a passenger waits for a bus.
+
+The institutional conditions under which Indian cities provide bus services complicate this assessment. Public undertakings and private operators can serve the same market under different reporting arrangements. Previous assessments of urban transport in India have identified persistent difficulties in sustaining bus provision alongside the growth of private motorised travel [@pucher2005urban; @badami2007analysis]. Where operators report permits, timetables and vehicle deployments separately, the planning authority must first establish what service these records collectively describe.
+
+## 1.2 The case for reviewing existing routes
+
+Revising existing services allows an authority to consider changes to stopping patterns, frequencies and vehicle allocation before investing in new infrastructure. The financial implications depend on the service promised. Coordinating departures along a common road may improve regularity with the existing fleet. Extending those departures across the operating day can require additional buses and crews. A proposal to reduce the number of authorisations consequently needs a separate estimate of the resources required to operate the resulting timetable.
+
+## 1.3 Passenger data and the planning problem
+
+Network design models commonly assign passenger trips to competing services, calculate waiting and interchange costs and revise the network in response [@guihaire2008transit; @kepaptsoglou2009transit]. These procedures require information about the distribution of journeys. An authority that knows where vehicles may operate can still lack evidence about where passengers board, where they alight and which alternatives they would use after a change.
+
+A more limited question remains answerable. Given an inherited set of corridors, which residential areas could reach the proposed services on foot, and how many vehicles would be needed to provide specified departure intervals? The distinction matters because a route can have a substantial residential catchment even when few current journeys are made by bus.
+
+## 1.4 Planning in a permit-based network
+
+Kashmir Division illustrates the problem at two geographic scales. Services converge on common approaches to Srinagar, where the river and lakes constrain pedestrian access. Elsewhere, relatively long routes connect dispersed settlements to district centres. A uniform rule for removing overlaps risks treating a shared approach to a terminal in the same way as a duplicated service along an entire route. A uniform frequency can also commit a disproportionate share of the fleet to long cycles.
+
+## 1.5 Research objectives and contribution
+
+We examine three questions. How much of the apparent reduction in routes reflects the way services are counted? Which residents retain access when walking distance and intermediate stops are considered? How sensitive are route priorities and fleet requirements to assumptions about operating conditions?
+
+The contribution lies in examining these decisions together while preserving their different units of measurement. We compare administrative records with terminal pairs, estimate access for residents, and reconstruct the vehicle requirement for individual services. Driver traces provide a separate check on operating time. A passenger questionnaire from Srinagar provides a basis for examining journey experience once its comparison periods have been established.
+
+## 1.6 Organisation of the paper
+
+Section 2 reviews the evidence on route planning under limited data availability. Sections 3 and 4 describe the study area, data and methods. Section 5 reports the network and operating results. Section 6 examines the evidence supporting each decision. Sections 7 and 8 discuss implementation and draw conclusions.
+
+# 2. Literature review and research gap
+
+## 2.1 Review protocol
+
+We searched Scopus and OpenAlex for English-language articles, reviews and conference papers published from 2000 to 2026. The searches combined terms for network design, frequency and fleet planning with terms describing passenger data, accessibility and the institutional setting. Additional queries examined studies that combined several planning decisions. Following deduplication, 5,488 records remained. A keyword screen retained 2,518 for title and abstract assessment. An initial AI-assisted screen was checked against the review criteria.
+
+Of 873 eligible records, 57 were selected to represent the main themes. Citation tracing added three foundational studies. We coded 46 studies from full texts and 14 from abstracts. Coding covered the most demanding data input, treatment of passenger demand, equity, evaluation and the operational decisions produced. The purposive selection supports comparison of methods. It cannot establish the prevalence of a method across the full literature.
+
+## 2.2 From network design to service revision
+
+Reviews of the transit network design problem distinguish route generation from the allocation of frequencies, although each decision changes the attractiveness of the other [@ibarrarojas2015planning; @duranmicco2022survey]. Applications in Rome and Tin Shui Wai demonstrate how an explicit representation of passenger flows allows alternatives to be compared on both user and operator costs [@cipriani2012transit; @szeto2011simultaneous]. In a system with an inherited register, a further decision precedes that comparison. The planner has to determine which records represent distinct travel opportunities.
+
+Studies of route alteration and overlap offer closer parallels. Passenger assignment informed the revision of an existing network in one application, while the consolidation of overlapping Bangkok services drew on onboard counts [@ergun2011alteration; @hoonsiri2020energy]. These studies illustrate why a geometric overlap rule alone cannot indicate the passenger cost of withdrawing a service.
+
+## 2.3 Inferring passenger movements
+
+Electronic fare records can be combined with vehicle locations to infer destinations when only boarding events are recorded [@barry2009use; @wang2011bus; @alsger2015use]. Other studies use mobile phone or taxi movements to represent travel markets [@pinelli2016data; @chen2014bplanner]. The inference depends on the observed population and the relationship between that population and potential bus users. Even models that predict link flows from network characteristics require observations for estimation or evaluation [@luo2020can]. In Kashmir, extrapolating from the electronic records of the urban electric fleet would impose its travel pattern on services operating under different conditions.
+
+## 2.4 Accessibility as a planning criterion
+
+Accessibility measures provide an alternative starting point by asking what opportunities are available from a location [@yao2007where; @karner2018assessing]. The definition of access then becomes a substantive choice. A straight-line buffer treats a residence across a river as equivalent to one on the same bank. Comparisons with street-network distances show how barriers and indirect paths alter the population assigned to transit [@gutierrez2008distance; @biba2010new; @elgeneidy2014new]. Evidence from India also supports examining the sensitivity of catchments to the distance measure [@yenisetty2020measuring].
+
+Frequency introduces a second distinction. A resident living near an infrequent regional service and another near a frequent urban line both count towards geographic coverage. The range of departure times available to them differs considerably. Reporting coverage at successive headways helps make the trade-off between broad reach and frequent service explicit [@walker2008purpose].
+
+## 2.5 Open geographic data
+
+Gridded population estimates permit analysis at scales smaller than administrative units [@tatem2017worldpop]. OpenStreetMap supplies roads, paths and destinations, although the completeness of each feature class varies geographically [@barringtonleigh2017world]. Experience in Nairobi and other informally organised networks shows how field mapping can make services visible to planners [@williams2015digital; @klopp2019mapping]. A mapped alignment still leaves two operational quantities unresolved. A timetable requires a departure interval and a credible estimate of how long a vehicle takes to return.
+
+## 2.6 Network performance and equity
+
+Concentration measures have been used to assess the distribution of public transport supply [@delbosc2011using]. Other approaches include equity directly in route design [@ferguson2012incorporating; @camporeale2017quantifying]. In our review, 42 of 60 studies reported no equity treatment. A particular difficulty in service consolidation is that even a well-defined regional equity indicator may conceal a concentrated loss around a discontinued stop. We therefore examine the distribution of departures and separately identify places affected by the removal of intermediate routings.
+
+## 2.7 Evidence from India and comparable networks
+
+Indian applications include accessibility mapping and feeder design using observations at railway stations [@adhvaryu2019mapping; @shrivastava2001development]. In Kumasi, GPS traces and gridded population helped identify inefficiencies in paratransit provision [@dumedah2023inefficient]. The restructuring of concessions in Mexicali is particularly relevant. That study grouped routes by overlap and used existing frequencies and minimum service requirements, reserving survey evidence for evaluation [@sanchezatondo2026reorganization]. Our application extends this line of enquiry to the interpretation of permit records and the translation of service standards into fleet requirements.
+
+## 2.8 Synthesis
+
+Figure 1 compares the 56 studies for which both the input requirements and the planning output could be classified. All six applications producing a complete real-world route plan with frequencies or fleet requirements used a demand matrix. Among the 30 studies in the two intermediate data categories, eight produced partial plans. The gap in this sample concerns the connection between decisions. Authorities need to know how a change in the definition of a corridor affects coverage, service priority and ultimately the number of vehicles to be financed.
+
+[FIGURE 1]
+
+# 3. Study area and data
+
+## 3.1 Geographic scope
+
+The planning area comprises the ten districts of Kashmir Division (Fig. 2). Its boundary follows the union of the district polygons. This choice retains regional services whose outer terminals lie beyond the built-up area of Srinagar. Throughout the analysis the population of the Division is the denominator for regional coverage. The driver observations are concentrated around Srinagar, and the passenger questionnaire concerns city buses. We distinguish the geographic reach of each source when interpreting the results.
+
+[FIGURE 2]
+
+## 3.2 Population and opportunities
+
+We used the constrained WorldPop R2025A population surface at 100 m resolution. Cells within the study boundary contain an estimated 6,584,762 residents. This total falls 4.4% below the 2011 Census count for the same districts. District discrepancies reach 29%. We retained the published surface to make the spatial allocation reproducible. The estimates should therefore be interpreted as the population represented by that surface, particularly when comparing districts.
+
+The destination inventory contains 2,431 mapped points. Srinagar district accounts for 65% of these. Concentration in the urban centre can reflect both the distribution of facilities and differences in mapping effort. We assess the implications by varying the relative weight assigned to destinations.
+
+## 3.3 Existing supply and institutional arrangements
+
+The Regional Transport Office register identifies privately authorised services. The Jammu and Kashmir Road Transport Corporation timetable describes scheduled services, while the Srinagar Smart City electric network supplies a separate set of routes with operator records. These sources differ in the meaning of an entry. A permit indicates authority to operate. A timetable describes an intended service. Neither establishes the number of departures completed on a given day.
+
+## 3.4 Sources and observation periods
+
+**Table 1. Data used to construct and assess the service plan**
+
+| Source | Coverage | Function |
+|---|---|---|
+| Regional Transport Office | 445 private records | Terminals and intermediate places |
+| State undertaking | 169 timetable records | Scheduled corridors |
+| Electric bus operator, CHALO | 30 routes and 98 buses, May 2025 to April 2026 | Protected services, operating benchmark and calibration |
+| WorldPop and OpenStreetMap | Population grid and 6 January 2026 map extract | Residents, destinations, paths and roads |
+| Driver application | 157 accounts, 6 February to 29 June 2026 | Observed routes and travel time |
+| City bus passenger questionnaire | Srinagar, field dates pending confirmation | Reported journey attributes and perceptions |
+
+Driver locations were recorded at approximately five-second intervals. Separating operating sessions into individual runs yielded 2,526 service runs, of which 2,426 remained after matching observations to the road network. The application records vehicle movements. It does not record the number of people travelling in a vehicle.
+
+## 3.5 Data quality
+
+We resolved place names within the recorded district using Nominatim and supplemented the results with a local gazetteer. For 37 villages the available information located the settlement only to its district. Using a district centre in such cases can shorten a route artificially or make separate termini appear identical. These endpoints require local verification before a permit decision. We also distinguish the length used for scheduling from the mapped line because a desk correction to road distance need not change the geometry used to calculate access.
+
+## 3.6 Ethics, reproducibility and data availability
+
+The analysis uses public geographic layers alongside restricted administrative and operator records. The accompanying repository documents the calculation procedures, aggregate checks and parameter settings. Access to the underlying driver positions and passenger forms remains restricted. The analysis does not require publication of individual journeys.
+
+[Author confirmation required before submission. Record the authority for secondary use of driver data, the passenger study review or exemption, recruitment sites and dates, eligibility and consent procedures, and permitted uses of aggregate findings. Identify the services and implementation dates to which the questionnaire refers.]
+
+# 4. Methodology
+
+## 4.1 Framework overview
+
+We distinguish the service proposal from the analysis used to assess it. The proposal was developed from the licensed and scheduled network, initially using straight-line catchments. We reconstructed the operating calculations, replaced straight-line access with pedestrian-network access and examined the sensitivity of the decisions. This separation permits a direct comparison between the priorities assigned in the proposal and those obtained when the retained routes are classified again.
+
+The unit of analysis changes at each stage. Records describe operating rights or timetable entries. Terminal pairs identify corridors for the duplication analysis. Mapped routes determine walking access and cycle time. Residents enter regional coverage once, irrespective of the number of routes available to them.
+
+## 4.2 Data conditioning and network construction
+
+We treated two records as serving the same corridor when their corresponding endpoints coincided within approximately 11 m under the coordinate-matching rule. We allowed the direction of travel to reverse because the fleet calculation already provides for a return journey. We preserved intermediate place names separately to identify services that would disappear under endpoint matching. Unresolved villages share a small number of district coordinates. Consequently, the observed number of distinct terminal pairs may understate the number of corridors that a fully geocoded register would reveal.
+
+We used the Open Source Routing Machine to obtain road paths and free-flow travel times. A subsequent desk review compared route distances with published road distances. Where the place names could be reconciled and the discrepancy exceeded 15%, the review used the midpoint of the available distance range. These replacements remain desk estimates. Five services with repeated GPS observations were also retimed using measured moving speeds. Where observations contributed to a correction, a comparison with the earlier estimate is diagnostic and cannot serve as an independent test of the correction.
+
+## 4.3 Route catchment delineation
+
+In the absence of a complete stop inventory, we placed potential boarding points at 250 m intervals along the mapped lines. We attached each point to the nearest pedestrian-network node. The median displacement was 11 m. A multi-source shortest-path search gave the minimum distance from a boarding point on route r to each node v. We allowed a final connection from the node to a population cell, subject to both the remaining walk budget and a maximum off-network distance.
+
+$$A_r=\bigcup_{v:d_r(v)\leq W} B\left(x_v,\min\{W-d_r(v),\tau\}\right) \tag{1}$$
+
+Here B denotes a disc around node location x, W is the walking budget of 400 m and the final connection is limited to 100 m. A resident approaching the limit of the walking budget therefore has little distance left for the final connection. The procedure accommodates the resolution of the population grid, although an unmapped barrier can still interrupt this last segment.
+
+For a maximum acceptable headway h, we formed the union of catchments belonging to services that meet the threshold. Coverage is the share of the study population whose cell centres fall within this union.
+
+$$C(h)=\frac{\sum_c P_c\,\mathbf{1}\{x_c\in\bigcup_{r:h_r\leq h} A_r\}}{\sum_c P_c} \tag{2}$$
+
+The population of cell c is denoted by P and its centre by x. Removing the headway restriction gives coverage by any service. This calculation does not assume that departures on overlapping lines are coordinated. For the distributional analysis we instead summed the scheduled departures per hour available at each cell and calculated a population-weighted Gini coefficient [@delbosc2011using].
+
+## 4.4 Weighted opportunity accessibility
+
+We counted destinations within 250 m of a boarding point and assigned each a weight according to its function. Major destinations received a weight of 1.0, seasonal destinations 0.6 and other destinations 0.4. We used walking distance in the reassessment, retaining the original straight-line calculation as a comparison. This cumulative measure [@geurs2004accessibility] describes the concentration of mapped opportunities along a route. It does not establish which destinations are visited by residents of its catchment.
+
+## 4.5 Composite demand index
+
+The proposal uses the term composite demand index for its route priority score. We retain the terminology to facilitate comparison with the planning records. The two components are catchment population and weighted destinations per kilometre of route. Each is rescaled to the unit interval using its minimum and maximum across the comparison set.
+
+$$I_r=\beta\,z(P_r^*/L_r)+(1-\beta)\,z(O_r/L_r) \tag{3}$$
+
+Here L denotes route length, O the weighted opportunity count and z the rescaling function. The baseline assigns equal weight to the two components. The proposal applies a factor of 1.30 to population on eight tourist routes. We keep this adjustment separate from the count of residents. Its effect on the score represents an assumption about seasonal activity.
+
+A different calculation estimates whether the initial service standard should be relaxed on regional routes. Its use of CHALO boardings for calibration makes a subsequent comparison with CHALO circular. We specify that dependence here because the service hierarchy and the regional operating rule use different information.
+
+$$\widetilde D_r=\kappa\,g\,m_r\,P_r\,\min\left(1,\frac{f_r}{c_r}\right) \tag{4}$$
+
+The assumed trip rate g is 1.6 per person per day. The urban bus share is 0.09, with peri-urban and regional shares set to 0.8 and 0.6 of the urban value, respectively. Relative frequency f is measured against the candidate-route mean and c represents overlap-weighted competition. A capture factor of 0.33 scales the calculation to operator totals. Aggregate boardings cannot separately identify each multiplier. Moreover, the allocation increases with the frequency being assessed. We therefore use the calculation to reproduce the regional rule and avoid interpreting it as independent evidence of patronage.
+
+## 4.6 Permit consolidation
+
+For each route we constructed an 80 m buffer around the road alignment. Overlap was measured relative to the smaller buffered area, allowing a short service contained within a longer alignment to be recognised even if it represents only a small part of the longer route.
+
+$$\phi_{ij}=\frac{|S_i\cap S_j|}{\min(|S_i|,|S_j|)} \tag{5}$$
+
+Within each overlap group the highest scoring route could serve as the trunk if it was at least 5 km long and its score exceeded the 30th percentile. The proposal absorbed a member only when its overlap with the trunk reached 0.65 and the starting points were within 2.5 km. Each comparison was made directly against the trunk to prevent a chain of partial overlaps from joining unrelated services. The electric routes were protected. A final pass consolidated duplicate corridors in either direction.
+
+We examined the intermediate places removed by this procedure. For each omitted place we identified residents within 400 m and checked whether a surviving service remained within walking reach. The union of affected cells gives a local estimate of potential loss. This comparison is feasible even where the complete earlier alignment cannot be reconstructed.
+
+## 4.7 Service hierarchy and standards
+
+We applied natural breaks classification to the priority scores, minimising variation within classes [@fisher1958grouping; @jenks1967data]. We compared solutions with two to seven classes and assessed the share of total variation explained. We then compared the resulting groups with the service designations in the proposal. The latter incorporate the protected electric network, proximity to selected hospitals and migrant townships, and adjustments for road function near class boundaries.
+
+**Table 2. Service intervals used for fleet estimation**
+
+| Service | Scheduled interval | Basis |
+|---|---|---|
+| Electric backbone | 15 min | Fixed service commitment |
+| Other high-priority urban services | 20 min | Priority classification |
+| Remaining urban and peri-urban services | 35 min | Common minimum frequency |
+| Regional services outside the backbone | 35, 40, 45 or 50 min | Initial 35 min interval adjusted for estimated load |
+
+For the regional group, the interval increases in proportion to the shortfall when the initial load falls below the 55% target, subject to the discrete intervals in Table 2. The longest scheduled interval is 50 minutes. A passenger can wait longer following a missed departure or irregular operation. Throughout the analysis we use headway to denote the scheduled separation between buses.
+
+## 4.8 Cycle time and fleet sizing
+
+Vehicle requirements depend on the time between a bus leaving a terminal and becoming available there for its next departure [@vuchic2005urban; @ceder2016public]. The scheduled one-way time combines a congestion adjustment to road travel with an allowance for stopping.
+
+$$t_r=\chi_r(t_r^0+J_r)+\delta L_r/\Delta \tag{6}$$
+
+The multiplier is 2.2 in the designated city core and 1.4 elsewhere. The model adds eight minutes for a Jhelum crossing before applying the multiplier. It allows half a minute for stopping every 500 m. This operating assumption differs from the 250 m spacing used to represent potential walking access.
+
+$$T_r=\min\{2\lambda t_r,\;2L_r\omega_r\} \tag{7}$$
+
+The round trip includes a layover factor of 1.10. The second term limits the one-way equivalent to 4.0, 2.5 or 1.5 minutes per kilometre for urban, peri-urban and regional routes. Whenever the second term is smaller, extra congestion in Eq. (6) no longer increases the cycle. We record how often this occurs.
+
+$$n_r=\lceil T_r/h_r\rceil,\qquad N_r=\max\{\lceil1.15n_r\rceil,N_r^{min},N_r^{emp}\} \tag{8}$$
+
+The first rounding gives buses in simultaneous operation. The second allows for spares. The minimum is two buses on urban and peri-urban services and one on regional services. Observed deployment supplies an additional lower bound on electric services only. We sum the resulting integer allocations and compare them with an illustrative pooled reserve.
+
+## 4.9 Quality assurance and survey review
+
+We reconciled every candidate with a retained or absorbed record and independently reconstructed the cycle and fleet calculations. We distinguished roads used by any observed bus from recurring runs consistent with a particular planned service. We also compared the population surface with building footprints and examined the operator benchmark after scaling for departure frequency.
+
+The Srinagar questionnaire separates walking to the stop, waiting there, transfers, total journey time, fare and weekly use. It also records perceived service attributes. We reviewed the scanned forms by file and page, leaving unmatched sides unlinked across files. Two AI-assisted readings of the waiting-time entries were reconciled against enlarged images. We recorded an exact spreadsheet match only where both entries agreed. The form permits a baseline response before service changes begin. Paired fields alone cannot establish exposure to a new service. No responses entered route selection or fleet sizing.
+
+## 4.10 Sensitivity and uncertainty
+
+We varied the walking budget from 300 to 800 m and nominal boarding-point spacing from 150 to 400 m. We also varied the population weight from 0.2 to 0.8 and examined alternative classifications. For operating decisions we compared two regimes. Regime A retains the specified cycle limits. Regime B uses evidence from 16 observed corridors to estimate pace on non-electric urban and peri-urban services. Five routes use their own corridor evidence and 84 use the median for their type. Regional and electric services retain their modelled cycles. Consequently, the second regime still contains substantial unmeasured operating time.
+
+We evaluated joint uncertainty using 5,000 simulations and estimated total-order sensitivity indices using a separate Saltelli design [@sobol2001global; @saltelli2010variance]. We report the median and the 5th and 95th percentiles. These ranges describe the consequences of the specified input distributions conditional on the retained route set. They do not quantify the probability that a particular procurement decision will succeed.
+
+# 5. Results and analysis
+
+## 5.1 Extent of route overlap
+
+The proposed services cover 5,567.7 route-km on 1,524.5 km of distinct road. Each kilometre of road therefore carries an average of 3.65 km of route alignment. This average conceals a substantial spatial difference. A single route serves 46.6% of the road network, whereas 53 routes share a short link at Lal Chowk. Removing a route on the basis of its contribution to central overlap could consequently affect a road on which it is the only service.
+
+The administrative concentration is also pronounced. The Hazratbal–Lal Ded corridor alone accounts for 42 entries. Across the Division the 614 private and scheduled records resolve to 157 terminal pairs. Counting records as routes would give corridors with many authorisations much more weight in the description of the network.
+
+## 5.2 Access on foot
+
+Figure 3 compares the population estimates obtained using the same route alignments under two definitions of access. Replacing straight-line buffers with walking catchments reduced the median route estimate by 37.4%. The interquartile range was 30.5–41.7%. A reduction exceeding 25% occurred on 184 of 186 routes. The discrepancy therefore extends beyond a small number of routes near conspicuous physical barriers.
+
+[FIGURE 3]
+
+The union of straight-line buffers contains 2,339,394 residents. The pedestrian-network calculation places 1,592,847 residents within reach. Relative to the straight-line estimate, the reduction is 31.9%. The regional figure differs from the median route result because a resident excluded from one catchment may still reach another line. Both estimates describe the same proposed network. The difference arises from the method of measuring access and does not represent a withdrawal of service.
+
+## 5.3 Spatial concentration of unmet access
+
+We aggregated the number of residents outside all walking catchments to a regular grid and tested spatial autocorrelation using Moran’s I [@moran1950notes]. At a cell width of 2 km, the statistic was 0.664. At 5 km it was 0.729, with p = 0.001 in each case. Neighbouring cells tend to contain similar concentrations of uncovered residents. A review of feeder opportunities should therefore examine contiguous settlements as well as individual gaps along existing routes. High values can also arise where the population itself is concentrated, so these statistics alone do not establish the commercial viability of a feeder.
+
+## 5.4 Service composition
+
+The proposal contains 32 trunks and 154 feeders. By operating environment, 68 services are urban, 47 peri-urban and 71 regional. The regional headway adjustment applies to the 67 regional services outside the protected network. Of these, 62 reach the 50-minute ceiling and five retain the 35-minute interval. The concentration at the ceiling indicates that the choice of a minimum frequency bears directly on the rural allocation.
+
+The reconstructed requirement of 1,011 buses comprises 187 high-capacity, 754 medium-capacity and 70 low-capacity vehicles. Of the total, 283 are allocated to the electric backbone. Vehicle class is a planning allocation. Road width, bridge restrictions and turning space require verification before a particular vehicle can be assigned to a rural alignment.
+
+## 5.5 What consolidation removes
+
+Combining the 614 records with 30 electric services gives 644 candidate entries. The procedure retains 186 and absorbs 458. Of the 157 conventional terminal pairs, 156 remain, with Parimpora–Pantha Chowk accounting for the difference. The apparent fall in the number of routes largely reflects the movement from records to corridors. The intermediate routing comparison, however, identifies 32 alternatives removed across 20 corridors.
+
+The distinct length of the proposed network can be measured from its mapped alignments. The earlier register lacks complete independent geometries for the absorbed records. An estimate of the change in distinct road length would therefore require assumptions about the very deviations under review. We report the proposed extent and the identified changes in intermediate places separately.
+
+## 5.6 Access at different frequencies
+
+**Table 3. Cumulative coverage of Kashmir Division by scheduled service interval**
+
+| Longest qualifying headway | Population within a 400 m walk |
+|---|---|
+| 15 minutes | 10.4% |
+| 20 minutes | 12.2% |
+| 35 minutes | 19.2% |
+| Any scheduled service | 24.2% |
+
+The 15-minute service is confined to the electric backbone. Extending the criterion to 20 minutes includes the other high-priority services but increases the population share only modestly. The largest change between the specified frequency thresholds occurs when services at 35 minutes are included. Thus, the frequency available to a substantial share of residents depends on the standard adopted for the middle and lower tiers.
+
+## 5.7 Fleet requirements and comparisons with other cities
+
+The proposal requires 794 vehicles in simultaneous service. Applying minimum allocations and rounding the reserve separately on each route raises the total to 1,011. A single reserve calculated at 15% of the operating requirement would yield 914 vehicles. This arithmetic comparison assumes that vehicles can substitute across routes. The difference cannot be counted as a saving without information on depot locations, maintenance arrangements and compatibility between vehicles and routes.
+
+The comparison with 36 Indian city fleets [@asrtu2024fleet] is sensitive to the population denominator. The proposal provides 0.154 buses per 1,000 residents of the Division, placing it at the 61st percentile. Restricting the denominator to people within walking reach gives 0.635 buses per 1,000 and the 97th percentile. Both estimates fall within the prediction interval of the log specification using population and density. The second exceeds the interval from a model in levels. Furthermore, the comparator data describe public fleets while the Kashmir plan includes multiple operator types. We use the comparison to illustrate the sensitivity of relative fleet size to the service boundary.
+
+## 5.8 Route priorities
+
+Three classes account for 90.2% of the variation in the recalculated score and contain 37, 41 and 108 routes. One-dimensional k-means reproduces this partition. Agreement with equal-interval classification is higher than with equal-count classification, with respective kappa values of 0.748 and 0.427. Figure 4 shows the separation between classes.
+
+[FIGURE 4]
+
+The proposal agrees with the recalculated classification on 68.3% of routes. Of the 55 services designated high priority, 20 fall into the lowest recalculated class. Two changes contribute to the discrepancy. The original thresholds were estimated on the candidate records using straight-line catchments. The final designations also reflect explicit service commitments. A low score on the retained network may therefore coexist with a deliberate obligation to provide frequent service. The distinction becomes important when the authority reviews individual exceptions.
+
+## 5.9 Distribution of access
+
+The Gini coefficient for reachable departures is 0.903 across the Division and 0.599 among residents who can reach a service. The regional measure includes the 75.8% with no service inside the specified walk. Figure 5 locates the accessible network relative to the distribution of population.
+
+[FIGURE 5]
+
+An estimated 114,879 residents live within 400 m of intermediate places omitted during consolidation. Of these, 13,087 fall outside the walking catchment of every surviving service. The largest local estimates occur at Zoonimar on the Jehangir Chowk–Soura corridor and Rainawari on the Hazratbal–Lal Ded corridor, affecting 3,515 and 3,046 residents, respectively. These counts identify locations for field verification. They do not imply that all affected residents previously used a bus.
+
+## 5.10 Operating conditions and passenger loads
+
+Electric bus boardings in April 2026 peaked at 09:00, with a peak-to-base ratio of 1.37. Treating the proposed intervals as peak standards and reducing off-peak departures lowers calculated bus-hours by 9.4% without changing the peak fleet. If the intervals represent daily averages instead, provision for the peak requires an additional 215–496 buses under the alternative scaling assumptions. The wording of a service contract therefore affects the resources required even when the same headway appears in the plan.
+
+Holding recorded ridership constant while increasing departures to the proposed frequency gives 8.3 boardings per electric bus trip. The comparable current estimate ranges from 18.6 to 37.3 because the operator’s trip unit may refer to a single direction or a return movement. These are boardings accumulated over a trip. They cannot describe the maximum number of passengers onboard at any particular point.
+
+## 5.11 Waiting and interchange
+
+On the proposed network, 12.5% of stop pairs have a direct connection, 72.3% require one interchange and 13.8% require at least two. The remaining 1.4% are disconnected on the mapped network. Each pair has equal weight. An estimate of the proportion of passengers transferring would require information about trip volumes between stops.
+
+Among 68 origin–destination pairs examined specifically because their permits were consolidated, 66 retain a direct service. Two require an interchange. In a comparison accounting for the limited observed operating duty of vehicles, the median estimated wait falls from 86.7 to 17.5 minutes, although five pairs face longer waits. The median transfer penalty at which the modelled time benefit disappears is 31.4 minutes. These estimates depend on assumptions about vehicle availability and passenger arrivals [@welding1957instability; @osuna1972control]. They are separate from the questionnaire responses.
+
+## 5.12 Operating cost and emissions
+
+The proposed duty implies 320 service-km per bus per day compared with 99 under the observed duty assumption. In the absence of a depot inventory we considered parking at terminals and return to a district stand. The latter adds an estimated 1.7% to vehicle-kilometres under the longer duty and 5.5% under the shorter duty.
+
+Applying the provisional unit cost and energy assumptions gives annual operating expenditure of INR 642–1,054 crore for the planned duty and INR 206–338 crore for the shorter duty. Corresponding operating emissions range from 65 to 103 and from 21 to 33 thousand tonnes of carbon dioxide per year. The shorter duty provides fewer kilometres of service. Its lower expenditure cannot be interpreted as a reduction in the cost of operating the same timetable. These estimates exclude the effect of passengers changing modes and require local cost and energy data before use in a budget.
+
+## 5.13 Alternative service scenarios
+
+**Table 4. Changes to the proposed plan under alternative operating assumptions**
+
+| Scenario | Buses | Interpretation |
+|---|---:|---|
+| Specified plan | 1,011 | Reference schedule |
+| Observed urban and peri-urban pace | 1,169 | Headways retained at representative pace |
+| Additional rural pace adjustment | 1,271 | Exploratory bound based on two long corridors |
+| Regional interval of 35 minutes | 1,106 | More frequent rural service |
+| More extensive merging | 533 | 84 routes and 20.3% regional coverage |
+| Urban interval of 15 minutes | 1,172 | 14.5% of residents reach frequent service |
+
+Two alternatives in Table 4 require almost the same fleet for materially different reasons. In one, additional buses compensate for slower running so that the planned intervals remain feasible. In the other, additional buses purchase more frequent urban departures at the original modelled speed. The authority cannot assume the second benefit will follow from funding the first requirement.
+
+## 5.14 Srinagar passenger questionnaire
+
+The four files contain 286 pages. We identified 142 forms with both sides present in the same file and two loose sides. One file ends with a front page and the next begins with a reverse. We retained them separately pending confirmation. All 143 fronts contained readable entries in both waiting-time columns. Only 20 matched the spreadsheet in both columns. The original extraction also labelled walking time as waiting time and gave a different age threshold from the printed form.
+
+A participation mark was visible beside Yes on 126 fronts. The remaining 17 had no clear selection. Among the paired forms, 125 showed both an affirmative participation mark and a mark beside the statement that the respondent was at least 18. These are counts of forms. The number of distinct eligible respondents and the basis of the comparison remain unconfirmed.
+
+[Author completion required. Establish whether the columns represent recall, repeated interviews or a baseline exercise. Reconcile the batches and report the eligible denominator and missing responses for each outcome. For confirmed paired journeys, summarise within-person changes separately from the marginal distributions. If the survey records baseline journeys only, report the baseline distribution.]
+
+# 6. Validation
+
+## 6.1 Evidence required for each claim
+
+The comparison with CHALO is circular because operator information contributed to calibration, service frequency and minimum deployment. It can reveal an inconsistency between the proposed service and the operator’s records, but agreement would supply little independent evidence of demand. We therefore consider the operator comparison alongside separate checks of residential location, operating time and decision stability. Each addresses a different source of error.
+
+## 6.2 Spatial and operator comparisons
+
+The rank correlation between population and Microsoft building footprint area across route catchments was 0.975. On a 1 km grid, correlations ranged from 0.907 to 0.950. Shared settlement information in the underlying products limits the independence of this comparison. The much lower correlation of 0.657 with OpenStreetMap building coverage is consistent with uneven mapping. Building area also cannot distinguish residential occupancy from other uses.
+
+CHALO deployed 98 buses on the 30 electric services. Scaling the observed operation to the proposed 15-minute interval gives 179–220 buses as the assumed service day varies from 13 to 16 hours. The proposed allocation of 283 is 1.29–1.58 times this benchmark. It falls outside the specified tolerance of 15% throughout the range. Agreement in the ordering of route allocations is weak (Spearman’s rho = 0.22, p = 0.24). This failed check warrants a review of actual cycle times and how the operator counts trips before any expansion of the backbone.
+
+## 6.3 Operating evidence from driver traces
+
+Observed buses used roads along 183 of the 186 alignments. The median proportion of route length covered was 94%. Requiring repeated observations consistent with a particular service reduced the count to 66 routes. A vehicle sharing the central part of a corridor provides evidence that a bus can use that road. It does not establish that the vehicle completed the proposed route. Partial adoption of the application also prevents an inference that unobserved services were inactive.
+
+Across 14 matched corridors the mean absolute percentage error of free-flow time relative to observed moving time was 65.1%. In the five matches available for comparison with the earlier one-way plan, the corresponding error was 47.6% and the median planned-to-observed ratio was 0.51. These small matched samples should be distinguished from the full archive of driver runs.
+
+The city-core adjustment reproduced mean moving speed to within 1.4%, yet the overall time calculation remained optimistic. Observed stationary time was 1.76 minutes per kilometre compared with the assumed 1.0. Distance explained little of its variation (R² = 0.03). In addition, the cycle limit in Eq. (7) applied to 169 of the 186 services. The median observed pace of 4.62 minutes per kilometre exceeded even the urban limit of 4.0. A reasonable estimate of speed in motion can therefore coexist with a timetable that allows insufficient time for the vehicle to return.
+
+## 6.4 Decision stability and outstanding tests
+
+The simulation results in Fig. 6 show why the operating specification matters. Under regime A the median requirement is 1,013 buses, with a central 90% range of 989–1,058. Under regime B the median rises to 1,182 and the range to 1,130–1,266. The result of 1,169 in Table 4 fixes the pace at a representative value. The simulation instead varies pace and other inputs jointly before rounding vehicle requirements on each route.
+
+[FIGURE 6]
+
+The total-order sensitivity index for the spare allowance falls from 0.94 under regime A to 0.55 under regime B. Under the latter regime the indices for peri-urban and urban pace are 0.32 and 0.13. The original cycle limit suppresses the influence of parameters used to estimate travel time. Its narrow fleet interval therefore gives a misleading impression of certainty.
+
+Median agreement with the recalculated baseline tiers was 97.8%, with a central range of 94.6–100%. Of 186 routes, 179 retained their analytical tier in more than 80% of simulations. This is a different comparison from the 68.3% agreement with the original administrative designations. The first holds the classification procedure fixed and varies its inputs. The second changes the catchments, comparison set and treatment of service obligations.
+
+An independent expert elicitation of the weights and a stratified count of passenger boardings remain outstanding. The city questionnaire cannot substitute for a corridor count because it records the experience of sampled travellers without enumerating everyone using each service.
+
+# 7. Discussion and policy implications
+
+## 7.1 What can be decided with limited passenger data?
+
+The results suggest that the usefulness of administrative data depends on the decision being made. The register is informative about the concentration of authorisations. In combination with a road network it also identifies services that approach the same terminal along a common alignment. Its value diminishes when the question concerns the journey of a passenger boarding between those terminals. This explains how the plan can retain 99.4% of conventional terminal pairs while leaving identifiable communities outside the remaining catchments.
+
+The finding extends earlier work on overlap in concession networks [@sanchezatondo2026reorganization]. In a permit system, the analyst must resolve duplication in the records before interpreting overlap on the road. The two operations have different consequences. Combining records changes the representation of supply. Withdrawing an intermediate alignment changes where a passenger can board. A single percentage reduction in route count conflates the two.
+
+## 7.2 Decisions for the transport authority
+
+For each proposed consolidation, the transport authority could maintain a comparison of the existing and proposed stopping patterns. The record would identify the intermediate places served by each operator, the nearest alternative boarding point and the times at which a direct connection remains available. The largest estimated losses at Zoonimar and Rainawari provide starting locations for a field inspection. An inspection should establish whether a pedestrian connection exists and whether a short deviation would restore access without disrupting the rest of the timetable.
+
+The authority also needs a reason for each high-priority designation that departs from the recalculated score. A hospital route may merit a frequent service even where few residents live immediately alongside it. Recording this justification would allow subsequent reviews to distinguish an intentional social commitment from an error in the underlying geography.
+
+## 7.3 Pedestrian access and the role of local authorities
+
+Studies comparing street distance with circular catchments have shown that the definition of proximity affects estimates of transit availability [@gutierrez2008distance; @yenisetty2020measuring]. The Kashmir results indicate an additional consequence for fleet assessment. The same number of buses appears close to ordinary provision when related to the Division’s population and unusually high when related to residents who can reach a service. The denominator is therefore part of the policy question.
+
+A local authority assessing an uncovered settlement should first determine where the walking path fails. A missing mapped crossing, a physical barrier and the absence of a nearby route require different responses. In the first case, correcting the map improves the estimate without changing the journey. In the second, a crossing or a relocated stop may improve actual access. In the third, the settlement may require an extension or feeder. Field verification can prevent expenditure on a new line where the problem lies in the approach to an existing stop.
+
+## 7.4 Integration of electric services
+
+The electric network provides the most complete operating evidence in the study and also imposes the strongest constraints on the plan. Its routes are protected and its frequency is specified in advance. The failure of the deployment comparison is therefore especially informative. Allocating vehicles on the basis of the proposed schedule produces a materially different requirement from scaling the observed departures. Before expanding the fleet, the operator and planning authority should reconcile terminal departure records, running time, layover and the number of vehicles actually available during the peak.
+
+The increase in departures also changes the interpretation of passenger loads. Even if total boardings remain unchanged, boardings per departure will fall when more buses run. Evaluating a frequency improvement solely by passengers per bus would penalise the intervention for delivering additional service. The operator could instead report passenger waiting time, missed departures and total boardings alongside the cost per vehicle-hour.
+
+## 7.5 Priorities for additional data collection
+
+The sensitivity results help identify the next measurement worth making. For fleet planning the first administrative decision concerns the level at which spare vehicles can be shared. Once the reserve policy is specified, repeated observations of peri-urban round trips would address the largest remaining pace-related source of variation. Recording terminal arrival and departure separately would also allow recovery time to be estimated without forcing it to increase with route length.
+
+For distributional assessment, a stop inventory and verified pedestrian approaches have greater immediate value. For an assessment of passenger demand, the field team would need boarding and alighting counts by trip and time of day, including services in the lower tiers. Sampling only the most frequent routes would make it difficult to distinguish low underlying demand from suppressed use of infrequent buses.
+
+The passenger questionnaire addresses a further question. A shorter walk may be offset by a longer wait or a new transfer. Recording the components separately allows an investigation of where the inconvenience arises. The team should establish whether the batches represent comparable places and survey rounds before combining them. Even a verified improvement among interviewed passengers would leave open the experience of people who stopped travelling by bus.
+
+## 7.6 Applicability to other permit systems
+
+The method is most useful where records identify endpoints, intermediate places can be recovered and the authority can specify a minimum standard of service. Informal networks with flexible stopping or frequent deviations may first require field mapping of the kind documented for African public transport systems [@williams2015digital; @klopp2019mapping]. Where a reliable passenger matrix exists, planners can compare the proposed service floor with alternatives generated by passenger assignment. In that setting the supply assessment provides a baseline against which the distributional consequences of optimisation can be examined.
+
+## 7.7 Phasing and financing
+
+An illustrative sequence that selects services by the number of additional residents reached per bus assigns 303 vehicles to 63 routes. It reaches 22.4% of the Division’s population, equivalent to approximately 92% of the coverage of the complete proposal. Each step credits only residents outside the catchments already included. The result shows the declining contribution of successive services to geographic reach.
+
+That sequence would be a poor stand-alone procurement rule. A second route sharing the first route’s catchment may provide a direct connection to a different hospital or reduce waiting at a busy interchange. Neither benefit adds a newly covered resident. A staged allocation should reserve resources for essential connections, then compare additions on their contribution to frequency and journey continuity as well as coverage.
+
+**Table 5. Evidence required before implementing the proposed changes**
+
+| Decision | Responsible body | Evidence for review |
+|---|---|---|
+| Combine operating rights | Transport authority and operators | Verified intermediate stops and remaining direct connections |
+| Alter a stop or pedestrian approach | Local authority | Walked route, crossing availability and accessible boarding point |
+| Set contractual frequencies | Contracting authority | Peak and off-peak intervals, actual departures and cancellations |
+| Procure vehicles | Operators and funding authority | Repeated round trips, terminal recovery and feasible reserve sharing |
+| Extend or retain a low-volume service | District transport team | Boarding counts, essential destinations and available alternatives |
+
+## 7.8 Limitations
+
+The retained network reflects the geography of existing permissions. It can omit settlements that never obtained a service. Approximate endpoints can also collapse separate villages into one corridor. In the absence of a complete historical network, the local loss calculation cannot recover all changes in accessibility or provide a regional before-and-after Gini coefficient.
+
+The population surface and destination inventory introduce different spatial errors. A coarse population allocation affects who appears near a route, while incomplete mapping affects its priority. The procedure also treats nominal boarding points as available and does not measure pavement condition, gradients or passengers’ ability to cross a road. Variation in the walking budget addresses only part of this uncertainty.
+
+The observed operating sample is geographically concentrated. Applying class medians outside the measured corridors assumes comparable conditions within each class. Seasonal closures, tourist peaks, road width and vehicle restrictions could invalidate that assumption on particular routes. The simulations also condition on a fixed set of services and cannot capture changes in passenger behaviour following implementation. These limitations are most consequential for the long regional services for which direct observations are scarce.
+
+# 8. Conclusions
+
+The Kashmir application shows that the first decision in rationalising a permit network is how to define the service being retained. Counting terminal pairs reveals substantial continuity behind the fall in administrative entries. Examining the intermediate places reveals where that continuity breaks down for residents. Both comparisons are needed before an authority can judge a proposed consolidation.
+
+The analysis also distinguishes a relatively stable ordering of services from a much less certain resource commitment. Most analytical classifications persist when input assumptions vary. The vehicle allocation changes substantially once urban and peri-urban services are allowed the time implied by observed operations. The proposed 1,011 buses consequently provide a reference for the specified calculation. They do not establish that operators can deliver the timetable with that fleet.
+
+For the transport authority, the immediate priorities are to inspect the intermediate places at risk, reconcile the electric operator’s deployment with its departure records and measure complete cycles on the corridors most influential for procurement. Boarding counts and a documented passenger survey would then allow a different evaluation, examining whether the service priorities correspond to observed use and whether passengers experience more convenient journeys.
