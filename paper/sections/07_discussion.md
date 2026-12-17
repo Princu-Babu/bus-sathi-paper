@@ -156,6 +156,18 @@ value depends on the ridership response §5.11 shows the plan is betting on.
 > headways — the standard approximation for budgeted maximum coverage, reported as a ranking, not an
 > optimum. It measures reach only; it says nothing about how many of the newly reached residents would ride.
 
+**What passengers can tell the planning authority.** A household can remain inside the same
+walking catchment after consolidation yet lose a direct bus. For that passenger the map
+shows no loss, even if an extra transfer adds a second wait and another fare. The Srinagar
+questionnaire asks about each of these costs. Once the field team confirms which services
+changed, planners can examine reported transfers alongside total journey time and fare.
+
+If longer trips coincide with more transfers, the authority could check interchange timings
+and fare rules before adding vehicles. If passengers report longer waits on direct trips,
+the first check would be actual departure intervals. Both are hypotheses for local investigation.
+The available records cannot tell us how often either problem occurred or how people who
+stopped using buses would answer.
+
 ## 7.8 Limitations
 
 Stated flatly, because softening them invites reviewers to sharpen them.

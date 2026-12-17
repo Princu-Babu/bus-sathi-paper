@@ -223,3 +223,23 @@ step from 35 to 10 minutes costs progressively more, and more again at observed 
 *Policy (network level): the published plan is a defensible point on this frontier only if read as a
 lower bound — the realistic run-time scenarios all require more buses, and the one scenario that saves
 buses does so by withdrawing coverage.*
+
+## 5.14 Srinagar passenger survey records
+
+The four batches contain 286 scanned pages. The transcriptions list 142 forms with both pages
+and two single pages. One batch ends with a first page and the next begins with a second page.
+The 144 spreadsheet rows therefore cannot be used as a passenger count `[CL-67]`.
+
+Every row carries a review flag. For waiting time at the stop, only five rows contain numeric
+entries that the extraction software marked as clear in both columns `[CL-68]`. Those flags
+describe handwriting recognition. They give no assurance that a route change occurred between
+the reported journeys. We withhold estimates of changes in waiting time, fares and satisfaction
+pending verification of the forms and field protocol.
+
+> **[Author template for verified survey results]** Of [unique forms] screened, [eligible respondents]
+> met the inclusion criteria. For [outcome], [paired responses] travellers reported both periods
+> and [missing or inapplicable] lacked a comparable pair. The median within-person change
+> (after minus before) was [value and unit], with an interquartile range of [lower to upper].
+> For overall service, [number] reported improvement, [number] no change and [number] deterioration.
+> Report uncertain answers separately. If only baseline travel is documented, replace these
+> comparisons with the distribution of current journeys.

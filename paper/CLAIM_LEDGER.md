@@ -22,7 +22,7 @@ This ledger registers every quantitative claim, empirical finding, statistic, de
 
 ---
 
-## 2. Summary Master Table of Quantitative Claims (`CL-01` to `CL-66`)
+## 2. Summary Master Table of Quantitative Claims (`CL-01` to `CL-68`)
 
 CL-37 onward were added 2026-09-30 as modules a04–a16, a06/a07/a14/a15, v01/v02 and the fleet_model reproduction landed. CL-56–CL-58 were filled from a08/a09 on 2026-09-30. CL-62–CL-66 (literature review, §2) were added 2026-10-04 from `paper/literature_review/`; they are produced by the review pipeline, not by an `analysis/` module.
 
@@ -94,6 +94,8 @@ CL-37 onward were added 2026-09-30 as modules a04–a16, a06/a07/a14/a15, v01/v0
 | `CL-64` | Lit | Data intensity × planning output | full plans: 6, all at intensity 4; intensity 2–3: 0 full / 8 partial of 30; intensity 5: 0 of 5; intensity 1: no coded study | 56 studies on both axes | `paper/literature_review/crosstab_intensity_plan.csv`, `finalise_table1.py` | §2.8, Figure 2 |
 | `CL-65` | Lit | Corpus descriptors | 10 of 60 demonstrated only on benchmark/synthetic OD; 42 of 60 report no equity treatment | 60 coded studies | `paper/literature_review/table1_summary.json` | §2.2, §2.6 |
 | `CL-66` | Lit | Novelty check | 750 records scored against six pipeline elements (359 Scopus novelty-query hits, 377 OpenAlex, 14 screener-flagged) + 12 web searches; five closest papers read in full; no study performs the whole chain, every single element has prior work | — | `paper/literature_review/03_novelty_check.md`, `04_fulltext_verification.md` | §1.5, §2.4, §2.7, §2.8 |
+| `CL-67` | Survey | File inventory | 04 and 05 each 72 pages / 36 paired forms, 09 and 10 each 71 pages / 35 paired forms plus opposite loose sides. Total 286 pages, 142 paired, 144 rows | Extraction units, unique sample unknown | tools/survey_intake.py → data/derived/survey_intake.json | §5.14 |
+| `CL-68` | Survey | Extraction audit | 144 flagged rows, numeric pairs marked ok for B1–B6 respectively 2, 5, 1, 2, 1, 2. Consent cells 141 blank, 2 Yes, 1 No. Zero rows with both affirmative consent and age confirmation | OCR metadata only | tools/survey_intake.py → data/derived/survey_intake.json | §5.14, author notes |
 
 ---
 

@@ -1,6 +1,6 @@
 # 4. Methodology
 
-> **Section owner:** Prashant. **Status:** final short version, 22 October 2026 (about 1,950 words of prose).
+> **Section owner:** Prashant. **Status:** October methodology with a December passenger survey addendum (§4.12).
 > Built from `paper/word_build/section4_final_content.js` by `content_to_md.js`; edit the content file, not this one.
 > Line-by-line reasons and evidence: `paper/Section4_v6_Line_Justification.docx`. Equation numbers follow v6.
 
@@ -152,3 +152,13 @@ A one-at-a-time sweep varies each parameter with the others fixed. A Monte Carlo
 Because the cap hides the running-time parameters, the fleet is computed in two regimes: A, the plan as specified; and B, in which urban and peri-urban routes outside the e-bus network take cycle times from the pace observed on 16 GPS corridors around Srinagar (5 routes from their own corridors, 84 from their type's median), computed from overall pace and from moving pace plus modelled stop time. E-bus and regional routes keep their modelled cycles, as no usable pace was observed for them.
 
 We report medians and 5th to 95th percentile ranges. They depend on our chosen input distributions, are not confidence intervals, and exclude uncertainty in the route set. The analysis tests whether decisions survive plausible changes in parameters and speeds, not the plan against demand. Analyses run from frozen inputs in Python 3.14 (seed 20260823) with SALib 1.5.2 and jenkspy 0.4.1.
+
+## 4.12 Passenger experience in Srinagar
+
+The Srinagar City Bus Passenger Survey asks passengers to describe their usual trip before and after a route change. It distinguishes the walk to the stop from the wait there and asks about transfers, total travel time, fare, weekly use and perceived service quality. The form allows the current journey to serve as the baseline if new routes have yet to start. A completed pair of columns therefore cannot establish when a passenger experienced a change or which service changed.
+
+Fieldwork details for author confirmation. Interviews took place during [dates and times] at [stops and routes]. The team recruited [eligible travellers] using [sampling procedure]. The comparison concerns [service change and start date]. The columns record [recalled journeys, repeated interviews or another comparison].
+
+Research ethics. [Reviewing institution and approval or exemption reference]. Interviewers documented consent through [procedure], with [age eligibility and safeguards]. Permission to report aggregate findings covers [approved uses].
+
+We checked the page inventory against the transcriptions and reviewed the extraction flags before calculating any passenger statistics. We kept unmatched pages separate. The questionnaire played no part in selecting corridors, setting headways or sizing the fleet.

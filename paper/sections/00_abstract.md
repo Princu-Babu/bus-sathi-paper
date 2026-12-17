@@ -20,8 +20,9 @@ times are too fast and a per-kilometre cap, not demand, sets cycle time on 169 o
 `[CL-18, CL-31]`. Joint uncertainty analysis therefore reports the fleet as a range: 989–1,058 buses as
 specified, but **1,130–1,266 at observed pace**, against a published 1,011; the service hierarchy is
 robust (97.8 % tier agreement) `[CL-56, CL-57]`. Thirty per cent of the fleet, bought in order of new
-residents reached per bus, delivers 92 % of the plan's coverage `[CL-61]`. The plan is decision-robust in
-its hierarchy, not demand-validated.
+residents reached per bus, delivers 92 % of the plan's coverage `[CL-61]`. The service hierarchy remains stable across scenarios. A separate
+Srinagar passenger questionnaire addresses journey experience, while the link between route
+priority and actual boardings remains untested.
 
 **Keywords:** bus route rationalisation; demand-data scarcity; open data; network walk catchments;
 fleet sizing; uncertainty analysis; Kashmir

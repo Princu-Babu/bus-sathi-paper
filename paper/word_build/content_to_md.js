@@ -35,7 +35,7 @@ function maths(t) {
   return t;
 }
 const L = ["# 4. Methodology", "",
-  "> **Section owner:** Prashant. **Status:** final short version, 22 October 2026 (about 1,950 words of prose).",
+  "> **Section owner:** Prashant. **Status:** October methodology with a December passenger survey addendum (§4.12).",
   "> Built from `paper/word_build/section4_final_content.js` by `content_to_md.js`; edit the content file, not this one.",
   "> Line-by-line reasons and evidence: `paper/Section4_v6_Line_Justification.docx`. Equation numbers follow v6.", ""];
 for (const b of C) {

@@ -32,6 +32,11 @@ survey — remain near-term work (§6.4). The plan is therefore **decision-robus
 — the strongest honest claim available to a demand-free method, and one we intend to strengthen with
 the field corroboration set out above.
 
+The Srinagar questionnaire identifies a practical distinction for monitoring. A closer stop
+can shorten the walk while an infrequent service lengthens the wait. Recording both intervals
+alongside boarding counts would show which part of a journey changed and how many riders used
+the service. The available transcriptions do not yet establish either outcome (§5.14).
+
 Because the four inputs — a gridded population surface, OpenStreetMap, a routing engine, and a permit
 list — exist for most Indian cities without an organised bus network, the framework transfers
 directly, with data maturity treated as a ladder whose rungs §7.5 ranks by the uncertainty each removes.

@@ -96,7 +96,13 @@ distance-proportional dwell — which is why V6 carries observed pace into the f
 channels agree that geometry, network structure and hierarchy are sound and disagree, in a localised and
 explicable way, on time.
 
-## 6.4 Demand-side corroboration as near-term work
+## 6.4 Passenger experience and the evidence still needed
+
+A passenger can report a shorter wait even when the number of people boarding a bus stays
+the same. Conversely, a route may attract more passengers while crowding worsens. The Srinagar
+questionnaire can address the experience of surveyed travellers once the records are verified.
+It supplies neither a count of everyone boarding each service nor a comparison group for
+estimating the effect of the proposed network.
 
 The channels above validate the supply chain and the internal consistency of the index, not demand.
 Two steps should precede any live procurement decision: (i) the expert elicitation (V3), which V5 shows

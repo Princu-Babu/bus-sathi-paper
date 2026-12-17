@@ -141,6 +141,12 @@ P("We report medians and 5th to 95th percentile ranges.",
   "They depend on our chosen input distributions, are not confidence intervals, and exclude uncertainty in the route set.",
   "The analysis tests whether decisions survive plausible changes in parameters and speeds, not the plan against demand.",
   "Analyses run from frozen inputs in Python 3.14 (seed 20260823) with SALib 1.5.2 and jenkspy 0.4.1."),
+{h2: "4.12 Passenger experience in Srinagar"},
+P("The Srinagar City Bus Passenger Survey asks passengers to describe their usual trip before and after a route change. It distinguishes the walk to the stop from the wait there and asks about transfers, total travel time, fare, weekly use and perceived service quality.",
+  "The form allows the current journey to serve as the baseline if new routes have yet to start. A completed pair of columns therefore cannot establish when a passenger experienced a change or which service changed."),
+P("Fieldwork details for author confirmation. Interviews took place during [dates and times] at [stops and routes]. The team recruited [eligible travellers] using [sampling procedure]. The comparison concerns [service change and start date]. The columns record [recalled journeys, repeated interviews or another comparison]."),
+P("Research ethics. [Reviewing institution and approval or exemption reference]. Interviewers documented consent through [procedure], with [age eligibility and safeguards]. Permission to report aggregate findings covers [approved uses]."),
+P("We checked the page inventory against the transcriptions and reviewed the extraction flags before calculating any passenger statistics. We kept unmatched pages separate. The questionnaire played no part in selecting corridors, setting headways or sizing the fleet."),
 {refs: true},
 ];
 module.exports = BLOCKS.map(b => (b.eq ? { why: "See the v6 justification.", ev: "eq_sizes_v6.json", ...b } : b));

@@ -1,0 +1,44 @@
+{
+  "complete": 142,
+  "consent_and_age_yes": 0,
+  "consent_cells": {
+    "No": 1,
+    "Yes": 2,
+    "blank": 141
+  },
+  "numeric_pairs_both_ok": {
+    "B1": 2,
+    "B2": 5,
+    "B3": 1,
+    "B4": 2,
+    "B5": 1,
+    "B6": 2
+  },
+  "pages": 286,
+  "parts": {
+    "04": {
+      "complete": 36,
+      "pages": 72,
+      "rows": 36
+    },
+    "05": {
+      "complete": 36,
+      "pages": 72,
+      "rows": 36
+    },
+    "09": {
+      "complete": 35,
+      "page1_only": 1,
+      "pages": 71,
+      "rows": 36
+    },
+    "10": {
+      "complete": 35,
+      "page2_only": 1,
+      "pages": 71,
+      "rows": 36
+    }
+  },
+  "review_flags": 144,
+  "rows": 144
+}

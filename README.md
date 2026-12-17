@@ -1,5 +1,7 @@
 # Kashmir Bus Route Rationalisation: Paper Companion Repository
 
+**17 December 2026 · Coauthor review** — [Evidence and writing assignments](paper/COAUTHOR_BRIEF.md) · [Working PDF](paper/Kashmir_Manuscript_Working_Draft.pdf) · [Editable Word draft](paper/word/Kashmir_Manuscript_Working_Draft.docx). The Srinagar questionnaire is documented in §§4.12 and 5.14. Passenger outcomes await verification.
+
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
 [![Python: 3.14](https://img.shields.io/badge/Python-3.14-blue.svg)](requirements.txt)
 [![Reproducibility: Seed 20260823](https://img.shields.io/badge/Reproducibility-Seed%2020260823-green.svg)](REPRODUCIBILITY.md)

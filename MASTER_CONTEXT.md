@@ -14,14 +14,14 @@ cheapest useful reform — rationalising an inherited private-permit network —
 support. This paper presents an **open-data, demand-free framework** for route rationalisation and fleet
 sizing, applied to the **ten districts of Kashmir Division (6,584,762 residents)**, using a gridded
 population surface, OpenStreetMap, a routing engine and the digitised permit register. It then tests its
-own plan against 43,809 driver-GPS runs, the one operator that publishes data, building footprints, and a
+own plan against 2,526 driver-GPS service runs (CL-18), the one operator that publishes data, building footprints, and a
 full uncertainty analysis. **Target journal: *Transport Policy*.** Slogan: *planning what you cannot count.*
 
 ## 2. Headline results (all traceable to the ledger)
 
 | Result | Value | Claim |
 |---|---|---|
-| Permits → corridors | 614 permits are 157 corridors; the plan keeps 156 (99.4 %) | CL-01, CL-02, CL-08 |
+| Records → corridors | 614 records describe 157 corridors. The plan keeps 156 (99.4 %) | CL-01, CL-02, CL-08 |
 | Straight-line catchment bias | median 37.4 % overstatement per route; coverage 35.5 % → **24.2 %** | CL-26, CL-28 |
 | Frequent network | only 10.4 % of residents near a ≤15-min service | CL-42 |
 | Speed cap | binds on 169/186 routes, below real GPS pace | CL-31, CL-32 |
@@ -68,7 +68,7 @@ committed; tiles themselves re-downloadable).
 | `data/raw/` | frozen inputs, hashed in `data/MANIFEST.md` |
 | `data/derived/` | every module's JSON/CSV output — the only source prose may quote |
 | `paper/sections/` | manuscript, one file per section (00 Abstract … 08 Conclusions) |
-| `paper/CLAIM_LEDGER.md` | every number → module (CL-01…CL-61) |
+| `paper/CLAIM_LEDGER.md` | every number → module (CL-01…CL-68) |
 | `paper/PENDING_DECISIONS.md/.pdf` | the decision queue; Part G is current |
 | `paper/WORD_BUDGET_PLAN.md` | proposed cuts to reach the journal's 8,000-word limit |
 | `paper/COAUTHOR_CITATION_MAP.md` | citation keys for the co-author sections |
@@ -102,7 +102,7 @@ draft PDF is `paper/Kashmir_Manuscript_Working_Draft.pdf`.
 
 ## 8. Non-negotiable rules
 
-1. **No fabrication.** V3 (expert panel) and the field/boarding survey were not conducted; say so.
+1. **No fabrication.** The Srinagar passenger questionnaire is documented in §4.12 and §5.14. V3 and the boarding count remain outstanding. See paper/COAUTHOR_BRIEF.md.
 2. **Never "validated against ridership."** GPS is supply-side. The claim is decision-robustness.
 3. **Disclose the CHALO circularity before the V2 result.**
 4. **Never sum per-route walksheds** — only the deduplicated union is a network total.

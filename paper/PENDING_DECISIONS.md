@@ -1,5 +1,7 @@
 # Pending decisions and questions (v3, updated 7 October 2026)
 
+> **[FLAG — 17 December 2026]** The Srinagar passenger forms are a separate source from the August observations in A2. Confirm the field protocol, completeness, consent, age eligibility and actual route changes before estimating passenger outcomes. See [coauthor brief](COAUTHOR_BRIEF.md). Sections 1–3 and 7 remain with their authors.
+
 Supersedes v2 (archived in `paper/archive/`). Written after the independent audit, the corrections to the
 analysis code, Sharvesh's literature review, and the lead author's answers of 3–6 October.
 
